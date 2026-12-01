@@ -20,7 +20,7 @@ body{background:linear-gradient(180deg,#05284a 0%,#03172a 55%) fixed}
 h1,h2,h3{margin:0}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 .g{color:var(--green)}.y{color:var(--yellow)}.r{color:var(--red)}.b{color:var(--blue)}.m{color:var(--muted)}
-.screen{display:none;min-height:100vh;min-height:100dvh;max-width:560px;margin:0 auto;
+.screen{display:none;min-height:100%;max-width:560px;margin:0 auto;
   padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
 .screen.active{display:block}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border-radius:16px;
@@ -74,7 +74,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent)}
 label.lab{display:flex;justify-content:space-between;font-weight:700;margin-top:10px}
 
 /* GAME */
-#scr-game.active{display:flex;flex-direction:column;padding:0;max-width:none;height:100vh;height:100dvh}
+#scr-game.active{display:flex;flex-direction:column;padding:0;max-width:none;height:100%}
+body:has(#scr-game.active){overflow:hidden}
 .gbar{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:#021220;flex:none}
 .gbar .t{flex:1;font-weight:800}
 .gbar .cnt{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:800}
@@ -183,6 +184,18 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
 .tz{border-radius:22px;background:#0f3a5e;border:2px solid #1a4b74;display:flex;align-items:flex-end;justify-content:center;padding-bottom:28px;font-weight:900;font-size:1.2rem;color:var(--muted)}
 .tz.hit{background:#1d6aa0}
 .tz.next{border-color:var(--accent);color:var(--text)}
+.plan h3{font-size:1.05rem}
+.plan .int{font-size:.85rem;color:var(--muted);margin:4px 0 10px;line-height:1.4}
+.plan-list{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{display:flex;align-items:center;gap:6px;background:#082a48;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-weight:700;font-size:.88rem}
+.pchip.done{border-color:var(--green);color:var(--green)}
+.badge{display:inline-block;border-radius:8px;padding:2px 8px;font-size:.75rem;font-weight:800;margin-left:6px;vertical-align:middle}
+.badge.g{background:#0d4d33}.badge.y{background:#4d3d0d}.badge.r{background:#4d0d15}.badge.b{background:#0d2f4d}
+.sports{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.sports button{min-height:72px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:1rem}
+.sports button.sel{border-color:var(--accent);background:#0d4670}
+.lvlbar{height:6px;border-radius:3px;background:#123a5c;margin-top:6px;overflow:hidden}
+.lvlbar i{display:block;height:100%;background:var(--accent)}
 </style>
 </head>
 <body>
@@ -196,12 +209,30 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
     <div class="txt"><b>Daily CNS Readiness</b><small id="homeReadyTxt">60-second check</small></div>
     <div class="streak" id="homeStreak"></div>
   </button>
+  <div class="card plan" id="planCard"></div>
   <div id="modeGrid"></div>
   <div class="row">
     <button class="btn ghost" id="toStats">📈 Progress</button>
     <button class="btn ghost" id="toSettings">⚙️ Settings</button>
   </div>
   <p class="note">Reaction times depend on your device's screen and touch latency. Compare yourself only on the same device.</p>
+</section>
+
+<!-- WELCOME -->
+<section id="scr-welcome" class="screen">
+  <div class="brand"><div class="logo"></div><div><h1>Reflex Lane</h1><p>Reaction, nervous-system &amp; memory training</p></div></div>
+  <div class="card">
+    <b>What do you train for?</b>
+    <p class="small" style="margin:4px 0 0">Changes the start cues, labels and visuals. You can switch any time in Settings.</p>
+    <div class="sports" id="wSports"></div>
+  </div>
+  <div class="card small" style="line-height:1.5">
+    <b style="color:var(--text)">How to use it</b><br>
+    1. Do the 60-second readiness check each morning.<br>
+    2. Follow <b style="color:var(--text)">Today's plan</b>. It adapts to how fresh you are.<br>
+    3. Use the same phone every time. Each phone has its own screen and touch lag.
+  </div>
+  <button class="btn" id="wGo">Start training</button>
 </section>
 
 <!-- MODE INTRO -->
@@ -255,6 +286,7 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
   <div id="rBanners"></div>
   <div class="card"><div class="kv" id="rKv"></div></div>
   <div class="card"><b>Trials</b><div class="chips" id="rChips"></div></div>
+  <button class="btn" id="rNext" hidden></button>
   <div class="row"><button class="btn ghost" data-nav="home">Home</button><button class="btn" id="rAgain">Again</button></div>
 </section>
 
@@ -306,10 +338,14 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
     <div class="set" style="display:block;padding:10px 0"><b>Sport</b><div class="seg wrap" id="sportSeg"></div></div>
     <div class="set"><b>Sound</b><button class="sw" data-set="sound" aria-label="Sound"></button></div>
     <div class="set"><b>Vibration</b><button class="sw" data-set="vib" aria-label="Vibration"></button></div>
+    <div class="set" style="display:block;padding:10px 0"><b>Phone lag allowance</b>
+      <p class="small" style="margin:4px 0 0;line-height:1.4">Phone screens and touchscreens add about 50–100 ms to every reaction. This shifts the green/yellow/red colours by that much. Your times are always shown and saved unadjusted.</p>
+      <div class="seg" id="lagSeg"></div></div>
     <div class="set" style="display:block;padding:10px 0"><b>Layout</b>
       <div class="seg" id="handSeg"><button data-hand="left">Left-handed</button><button data-hand="right">Right-handed</button></div></div>
   </div>
   <button class="btn danger" id="resetBtn">Reset all data</button>
+  <p class="note">No sound on iPhone? Turn off silent mode with the switch on the side of the phone. iOS mutes web audio when it is on.</p>
   <p class="note">All data stays on this device (localStorage). Nothing is uploaded.</p>
 </section>
 
@@ -326,7 +362,7 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
 /* ================= DATA ================= */
 const KEY = 'reflexLane.v1';
 const DEFAULTS = () => ({ sessions: [], ready: [], pbs: {}, levels: {}, sel: {},
-  settings: { sound: true, vib: true, hand: 'right', bpm: 60, breathEvery: 3, sport: 'general' } });
+  settings: { sound: true, vib: true, hand: 'right', bpm: 60, breathEvery: 3, sport: 'general', lag: 60, onboarded: false } });
 function load() {
   const d = DEFAULTS();
   try {
@@ -334,7 +370,7 @@ function load() {
     if (s && typeof s === 'object') {
       for (const k of ['sessions', 'ready']) if (Array.isArray(s[k])) d[k] = s[k];
       for (const k of ['pbs', 'levels', 'sel']) if (s[k] && typeof s[k] === 'object') d[k] = s[k];
-      if (s.settings) { Object.assign(d.settings, s.settings); if (!s.settings.sport) d.settings.sport = 'swim'; }
+      if (s.settings) { Object.assign(d.settings, s.settings); if (!s.settings.sport) d.settings.sport = 'swim'; if (s.settings.onboarded == null) d.settings.onboarded = true; }
     }
   } catch (e) {}
   return d;
@@ -447,14 +483,15 @@ const stdev = a => { if (a.length < 2) return null; const m = mean(a); return Ma
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const dayNum = k => { const [y, m, d] = k.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
-const rtCls = ms => ms < 200 ? 'g' : ms <= 260 ? 'y' : 'r';
+const lagAdj = ms => ms - (D.settings.lag || 0);
+const rtCls = ms => { const v = lagAdj(ms); return v < 200 ? 'g' : v <= 260 ? 'y' : 'r'; };
 const errCls = ms => { const a = Math.abs(ms); return a <= 30 ? 'g' : a <= 70 ? 'y' : 'r'; };
 const signed = ms => (ms >= 0 ? '+' : '−') + R(Math.abs(ms));
 const fmt = v => v == null ? '—' : String(R(v));
 const pct = v => v == null ? '—' : R(v * 100) + '%';
 const SCORE_CLS = { start: rtCls, gonogo: rtCls, periph: rtCls, choice: rtCls,
   wall: v => v <= 30 ? 'g' : v <= 60 ? 'y' : 'r', breath: v => v <= 30 ? 'g' : v <= 60 ? 'y' : 'r',
-  stroop: v => v < 600 ? 'g' : v <= 800 ? 'y' : 'r', tap: v => v >= 65 ? 'g' : v >= 50 ? 'y' : 'r',
+  stroop: v => lagAdj(v) < 600 ? 'g' : lagAdj(v) <= 800 ? 'y' : 'r', tap: v => v >= 65 ? 'g' : v >= 50 ? 'y' : 'r',
   seq: v => v >= 7 ? 'g' : v >= 5 ? 'y' : 'r', pattern: v => v >= 8 ? 'g' : v >= 6 ? 'y' : 'r' };
 const unitOf = m => MODES[m].unit || 'ms';
 const fmtS = (m, v) => v == null ? '—' : R(v) + ' ' + unitOf(m);
@@ -1175,6 +1212,47 @@ const RUNNERS = { start: runStart, gonogo: runGoNogo, wall: runWall, periph: run
 
 /* ================= ROUND FLOW ================= */
 let curMode = null, curLevel = 1;
+/* ================= TODAY'S PLAN ================= */
+let planOn = false;
+const PLAN_INT = {
+  r: ['Light day', 'Your reactions are slower than usual, so today is skill work: rhythm, memory and vision. No max-effort reaction drills.'],
+  y: ['Moderate day', 'A bit off baseline. Sharpen with short, precise sets and stop before you get sloppy.'],
+  g: ['Full session', 'Green light. One drill from each area. Push for personal bests.'],
+  b: ['Full session', 'Still building your baseline, so train normally: one drill from each area.'],
+  none: ['Not tailored yet', 'Do the readiness check first and the plan will adapt. Until then, here is a balanced session.']
+};
+function todayPlan() {
+  const today = dayKey(), rd = D.ready.filter(x => x.day === today).pop(), st = rd ? rd.status : 'none';
+  let modes;
+  if (st === 'r') modes = ['breath', 'seq', 'periph'];
+  else if (st === 'y') modes = ['start', 'gonogo', 'pattern'];
+  else {
+    // least recently trained mode per category, judged on sessions before today so the plan stays fixed all day
+    const dn = dayNum(today);
+    const lastBefore = m => { let t = 0; D.sessions.forEach(x => { if (x.m === m && x.day !== today && x.ts > t) t = x.ts; }); return t; };
+    modes = CATS.map(c => c.modes.map((m, i) => ({ m, t: lastBefore(m), k: (i + dn) % c.modes.length }))
+      .sort((a, b) => a.t - b.t || a.k - b.k)[0].m);
+  }
+  const done = m => D.sessions.some(x => x.m === m && x.day === today);
+  return { st, modes, done, next: modes.find(m => !done(m)) };
+}
+function renderPlan() {
+  const P = todayPlan(), [title, txt] = PLAN_INT[P.st], n = P.modes.filter(P.done).length;
+  const badge = P.st === 'none' ? '' : `<span class="badge ${P.st}">${{ g: 'GREEN', y: 'YELLOW', r: 'RED', b: 'BASELINE' }[P.st]}</span>`;
+  $('#planCard').innerHTML = `<h3>Today's plan · ${title}${badge}</h3><p class="int">${txt}</p>
+    <div class="plan-list">${P.modes.map(m => `<span class="pchip ${P.done(m) ? 'done' : ''}">${P.done(m) ? '✓' : MODES[m].icon} ${MODES[m].name}</span>`).join('')}</div>
+    <button class="btn" id="planGo" ${P.next ? '' : 'disabled style="opacity:.6"'}>${!P.next ? 'Plan done for today ✓' : n ? `Continue plan (${n}/${P.modes.length})` : 'Start plan'}</button>`;
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#planGo')) return;
+  const P = todayPlan(); if (!P.next) return;
+  planOn = true; curMode = P.next; curLevel = Math.min(D.sel[P.next] || lvlMax(P.next), lvlMax(P.next)); startRound();
+});
+$('#rNext').addEventListener('click', () => {
+  const P = todayPlan(); if (!P.next) return;
+  curMode = P.next; curLevel = Math.min(D.sel[P.next] || lvlMax(P.next), lvlMax(P.next)); startRound();
+});
+
 function openMode(m) {
   curMode = m; curLevel = Math.min(D.sel[m] || lvlMax(m), lvlMax(m));
   renderMode(); show('mode');
@@ -1244,6 +1322,10 @@ function finishRound(m, lvl, res) {
   $('#rChips').innerHTML = res.chips.map(c => `<span class="chip ${c.c}">${c.t}</span>`).join('');
   $('#rAgain').textContent = unlocked ? 'Try level ' + unlocked : 'Again';
   if (unlocked) { curLevel = unlocked; D.sel[m] = unlocked; save(); }
+  const P = todayPlan(), rn = $('#rNext');
+  rn.hidden = !(planOn && P.next);
+  if (planOn && P.next) rn.textContent = 'Next in plan: ' + MODES[P.next].icon + ' ' + MODES[P.next].name + ' →';
+  if (planOn && !P.next && P.modes.includes(m)) { $('#rBanners').innerHTML += '<div class="banner unlock">✅ Today\'s plan complete</div>'; planOn = false; }
   show('results');
   if (pb) celebrate('NEW PB', fmtS(m, s.score));
   else if (unlocked) celebrate('LEVEL ' + unlocked, 'unlocked');
@@ -1376,13 +1458,14 @@ function renderHome() {
     : 'Not checked today · 60-second test';
   const s = streak(); $('#homeStreak').textContent = s ? '🔥 ' + s : '';
   $('#sportChip').textContent = SPORT().icon + ' ' + SPORT().name + ' ▸';
+  renderPlan();
   $('#modeGrid').innerHTML = CATS.map(c => `<div class="cat"><h3>${c.name}</h3><div class="grid">` + c.modes.map(m => {
     const M = MODES[m], pb = D.pbs[m];
     return `<button class="mcard" data-m="${m}"><span class="mi">${M.icon}</span><b>${M.name}</b><small>${M.short}</small>
       <span class="meta">L${lvlMax(m)} · ${pb != null ? 'PB ' + fmtS(m, pb) : 'no PB yet'}</span></button>`;
   }).join('') + '</div></div>').join('');
 }
-$('#modeGrid').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) openMode(b.dataset.m); });
+$('#modeGrid').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { planOn = false; openMode(b.dataset.m); } });
 $('#toStats').addEventListener('click', () => show('stats'));
 $('#toSettings').addEventListener('click', () => show('settings'));
 $('#sportChip').addEventListener('click', () => show('settings'));
@@ -1391,8 +1474,15 @@ $('#sportChip').addEventListener('click', () => show('settings'));
 function renderSettings() {
   document.querySelectorAll('[data-set]').forEach(b => b.classList.toggle('on', !!D.settings[b.dataset.set]));
   document.querySelectorAll('[data-hand]').forEach(b => b.classList.toggle('sel', b.dataset.hand === D.settings.hand));
+  $('#lagSeg').innerHTML = [0, 30, 60, 90].map(v => `<button data-lag="${v}" class="${v === D.settings.lag ? 'sel' : ''}">${v ? '+' + v + ' ms' : 'Off'}</button>`).join('');
   $('#sportSeg').innerHTML = Object.entries(SPORTS).map(([k, v]) => `<button data-sport="${k}" class="${k === D.settings.sport ? 'sel' : ''}">${v.icon} ${v.name}</button>`).join('');
 }
+$('#lagSeg').addEventListener('click', e => { const b = e.target.closest('[data-lag]'); if (!b) return; D.settings.lag = +b.dataset.lag; save(); renderSettings(); });
+function renderWelcome() {
+  $('#wSports').innerHTML = Object.entries(SPORTS).map(([k, v]) => `<button data-ws="${k}" class="${k === D.settings.sport ? 'sel' : ''}">${v.icon}<br>${v.name}</button>`).join('');
+}
+$('#wSports').addEventListener('click', e => { const b = e.target.closest('[data-ws]'); if (!b) return; D.settings.sport = b.dataset.ws; save(); applySport(); renderWelcome(); });
+$('#wGo').addEventListener('click', () => { D.settings.onboarded = true; save(); show('home'); });
 $('#sportSeg').addEventListener('click', e => { const b = e.target.closest('[data-sport]'); if (!b) return; D.settings.sport = b.dataset.sport; save(); applySport(); renderSettings(); });
 document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => {
   const k = b.dataset.set; D.settings[k] = !D.settings[k]; save(); renderSettings();
@@ -1437,7 +1527,7 @@ function celebrate(title, sub) {
 /* ================= INIT ================= */
 applyHand();
 applySport();
-renderHome();
+if (D.settings.onboarded) renderHome(); else { renderWelcome(); show('welcome'); }
 </script>
 </body>
 </html>
