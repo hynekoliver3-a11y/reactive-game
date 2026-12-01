@@ -196,6 +196,26 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
 .sports button.sel{border-color:var(--accent);background:#0d4670}
 .lvlbar{height:6px;border-radius:3px;background:#123a5c;margin-top:6px;overflow:hidden}
 .lvlbar i{display:block;height:100%;background:var(--accent)}
+.homerow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.xp{font-weight:800;font-size:.85rem;color:var(--yellow);margin-top:6px}
+.lbbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.lbbtn .big{font-size:2rem}
+.lbbtn b{display:block;font-size:1.05rem}
+.toggle{display:flex;gap:6px;margin:10px 0}
+.toggle button{flex:1;min-height:42px;border-radius:12px;border:2px solid var(--line);font-weight:800}
+.toggle button.sel{border-color:var(--accent);background:#0d4670}
+.lbrow{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.lbrow:last-child{border-bottom:0}
+.lbrow.me{background:#0d4670;border-radius:12px;padding:10px 8px}
+.lbrow .rk{width:30px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums}
+.lbrow img{width:34px;height:34px;border-radius:50%;flex:none;background:#123a5c}
+.lbrow .nm{flex:1;min-width:0}
+.lbrow .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbrow .val{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lbmsg{color:var(--muted);font-size:.9rem;line-height:1.45;padding:8px 0}
+.nickrow{display:flex;gap:8px;margin-top:8px}
+.nickrow input{flex:1;min-width:0;min-height:48px;border-radius:12px;border:2px solid var(--line);background:#082a48;color:var(--text);padding:0 12px;font:inherit;font-size:1rem}
+.nickrow button{min-height:48px;padding:0 16px;border-radius:12px;background:var(--accent);color:#02223a;font-weight:800}
 </style>
 </head>
 <body>
@@ -203,7 +223,7 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
 <!-- HOME -->
 <section id="scr-home" class="screen active">
   <div class="brand"><div class="logo"></div><div><h1>Reflex Lane</h1><p>Reaction, nervous-system &amp; memory training for athletes</p></div></div>
-  <button class="sport-chip" id="sportChip"></button>
+  <div class="homerow"><button class="sport-chip" id="sportChip"></button><span class="xp" id="homeXp"></span></div>
   <button class="card ready-card" id="readyCard">
     <div class="light" id="homeLight"></div>
     <div class="txt"><b>Daily CNS Readiness</b><small id="homeReadyTxt">60-second check</small></div>
@@ -211,6 +231,7 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
   </button>
   <div class="card plan" id="planCard"></div>
   <div id="modeGrid"></div>
+  <button class="card lbbtn" id="toBoard"><span class="big">🏆</span><span style="flex:1"><b>Friends leaderboard</b><small id="homeBoardTxt">Compete with friends on every drill</small></span><span>›</span></button>
   <div class="row">
     <button class="btn ghost" id="toStats">📈 Progress</button>
     <button class="btn ghost" id="toSettings">⚙️ Settings</button>
@@ -331,6 +352,20 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
   </div>
 </section>
 
+<!-- LEADERBOARD -->
+<section id="scr-board" class="screen">
+  <div class="top"><button class="icon-btn" data-nav="home">←</button><h2>Friends leaderboard</h2></div>
+  <div class="card">
+    <b>Your name on the board</b>
+    <div class="nickrow"><input id="lbNick" maxlength="24" placeholder="Nickname (optional)" autocomplete="off"><button id="lbNickSave">Save</button></div>
+    <p class="small" id="lbMeTxt" style="margin:8px 0 0"></p>
+  </div>
+  <div class="tabs" id="lbTabs"></div>
+  <div class="toggle" id="lbScope"><button data-scope="all">All-time</button><button data-scope="week">This week</button></div>
+  <div class="card" id="lbList"></div>
+  <p class="note" id="lbNote"></p>
+</section>
+
 <!-- SETTINGS -->
 <section id="scr-settings" class="screen">
   <div class="top"><button class="icon-btn" data-nav="home">←</button><h2>Settings</h2></div>
@@ -361,14 +396,14 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
 'use strict';
 /* ================= DATA ================= */
 const KEY = 'reflexLane.v1';
-const DEFAULTS = () => ({ sessions: [], ready: [], pbs: {}, levels: {}, sel: {},
+const DEFAULTS = () => ({ sessions: [], ready: [], bonus: [], pbs: {}, levels: {}, sel: {},
   settings: { sound: true, vib: true, hand: 'right', bpm: 60, breathEvery: 3, sport: 'general', lag: 60, onboarded: false } });
 function load() {
   const d = DEFAULTS();
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (s && typeof s === 'object') {
-      for (const k of ['sessions', 'ready']) if (Array.isArray(s[k])) d[k] = s[k];
+      for (const k of ['sessions', 'ready', 'bonus']) if (Array.isArray(s[k])) d[k] = s[k];
       for (const k of ['pbs', 'levels', 'sel']) if (s[k] && typeof s[k] === 'object') d[k] = s[k];
       if (s.settings) { Object.assign(d.settings, s.settings); if (!s.settings.sport) d.settings.sport = 'swim'; if (s.settings.onboarded == null) d.settings.onboarded = true; }
     }
@@ -556,6 +591,7 @@ function show(id) {
   if (id === 'home') renderHome();
   if (id === 'stats') renderStats();
   if (id === 'settings') renderSettings();
+  if (id === 'board') renderBoard();
 }
 document.addEventListener('click', e => {
   const n = e.target.closest('[data-nav]'); if (n) { abortRun(); show(n.dataset.nav); }
@@ -1321,12 +1357,19 @@ function finishRound(m, lvl, res) {
   $('#rKv').innerHTML = res.lines.map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join('');
   $('#rChips').innerHTML = res.chips.map(c => `<span class="chip ${c.c}">${c.t}</span>`).join('');
   $('#rAgain').textContent = unlocked ? 'Try level ' + unlocked : 'Again';
-  if (unlocked) { curLevel = unlocked; D.sel[m] = unlocked; save(); }
+  if (unlocked) { curLevel = unlocked; D.sel[m] = unlocked; }
+  let gained = sessionXp(s);
+  if (pb) { D.bonus.push({ ts: s.ts, xp: 25 }); gained += 25; }
+  if (unlocked) { D.bonus.push({ ts: s.ts, xp: 20 }); gained += 20; }
   const P = todayPlan(), rn = $('#rNext');
   rn.hidden = !(planOn && P.next);
   if (planOn && P.next) rn.textContent = 'Next in plan: ' + MODES[P.next].icon + ' ' + MODES[P.next].name + ' →';
-  if (planOn && !P.next && P.modes.includes(m)) { $('#rBanners').innerHTML += '<div class="banner unlock">✅ Today\'s plan complete</div>'; planOn = false; }
+  if (planOn && !P.next && P.modes.includes(m)) { $('#rBanners').innerHTML += '<div class="banner unlock">✅ Today\'s plan complete · +30 XP bonus</div>'; planOn = false; D.bonus.push({ ts: Date.now(), xp: 30 }); gained += 30; }
+  if (D.bonus.length > 3000) D.bonus.splice(0, D.bonus.length - 3000);
+  save();
+  $('#rLabel').textContent = MODES[m].metric + '  ·  +' + gained + ' XP';
   show('results');
+  pushLB();
   if (pb) celebrate('NEW PB', fmtS(m, s.score));
   else if (unlocked) celebrate('LEVEL ' + unlocked, 'unlocked');
 }
@@ -1380,7 +1423,7 @@ function finishReadiness(rts, fsN, sleep, sore) {
   const e = { ts: Date.now(), day, median: med == null ? null : Math.round(med * 10) / 10, base: base == null ? null : Math.round(base * 10) / 10,
     diff, status, sleep, sore, fs: fsN, n: rts.length };
   D.ready.push(e); if (D.ready.length > 1500) D.ready.splice(0, D.ready.length - 1500);
-  save();
+  save(); pushLB();
   $('#rrLight').className = 'light ' + status;
   $('#rrMed').textContent = fmt(med) + ' ms'; $('#rrMed').className = 'big ' + (med == null ? 'm' : rtCls(med));
   let msg = READY_MSG[status];
@@ -1459,6 +1502,9 @@ function renderHome() {
   const s = streak(); $('#homeStreak').textContent = s ? '🔥 ' + s : '';
   $('#sportChip').textContent = SPORT().icon + ' ' + SPORT().name + ' ▸';
   renderPlan();
+  const xp = xpIn(0), rk = rankFor(xp);
+  $('#homeXp').textContent = rk.icon + ' ' + rk.name + ' · ' + xp.toLocaleString() + ' XP' + (rk.next ? ' (' + (rk.next - xp) + ' to next)' : '');
+  $('#homeBoardTxt').textContent = LB.rows.length > 1 ? LB.rows.length + ' players · you are #' + (overallRank() || '–') : 'Compete with friends on every drill';
   $('#modeGrid').innerHTML = CATS.map(c => `<div class="cat"><h3>${c.name}</h3><div class="grid">` + c.modes.map(m => {
     const M = MODES[m], pb = D.pbs[m];
     return `<button class="mcard" data-m="${m}"><span class="mi">${M.icon}</span><b>${M.name}</b><small>${M.short}</small>
@@ -1467,6 +1513,7 @@ function renderHome() {
 }
 $('#modeGrid').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { planOn = false; openMode(b.dataset.m); } });
 $('#toStats').addEventListener('click', () => show('stats'));
+$('#toBoard').addEventListener('click', () => show('board'));
 $('#toSettings').addEventListener('click', () => show('settings'));
 $('#sportChip').addEventListener('click', () => show('settings'));
 
@@ -1498,7 +1545,7 @@ $('#resetBtn').addEventListener('click', () => {
 });
 $('#mdNo').addEventListener('click', () => $('#modal').classList.remove('on'));
 $('#mdYes').addEventListener('click', () => {
-  const keep = D.settings; D = DEFAULTS(); D.settings = keep; save();
+  const keep = D.settings; D = DEFAULTS(); D.settings = keep; save(); pushLB();
   $('#modal').classList.remove('on'); vib(60); show('home');
 });
 
@@ -1524,10 +1571,135 @@ function celebrate(title, sub) {
   requestAnimationFrame(step);
 }
 
+/* ================= XP & RANKS ================= */
+const RANKS = [{ at: 0, name: 'Rookie', icon: '🥉' }, { at: 200, name: 'Club', icon: '🏅' }, { at: 600, name: 'Regional', icon: '🎖️' },
+  { at: 1500, name: 'National', icon: '🥈' }, { at: 3000, name: 'Elite', icon: '🥇' }, { at: 6000, name: 'Olympian', icon: '🏆' }];
+function rankFor(xp) { let i = 0; RANKS.forEach((r, j) => { if (xp >= r.at) i = j; }); return { ...RANKS[i], next: RANKS[i + 1] ? RANKS[i + 1].at : null }; }
+const sessionXp = s => 10 + (s.l >= 3 ? 10 : s.l === 2 ? 5 : 0);
+function xpIn(fromTs) {
+  let x = 0;
+  D.sessions.forEach(s => { if (s.ts >= fromTs) x += sessionXp(s); });
+  D.ready.forEach(r => { if (r.ts >= fromTs) x += 15; });
+  (D.bonus || []).forEach(b => { if (b.ts >= fromTs) x += b.xp; });
+  return x;
+}
+function weekStart() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; }
+
+/* ================= FRIENDS LEADERBOARD (shared db) ================= */
+// Each player writes only their own row at board/<their id>; everyone who can open the page reads all rows.
+const LB = { db: null, user: null, uid: null, rows: [], status: 'init', ro: false, writing: false, again: false, last: '', isOwner: false };
+function lbBody() {
+  const ws = weekStart(), wk = dayKey(ws), wb = {};
+  D.sessions.forEach(s => { if (s.score != null && s.ts >= ws.getTime() && isBetter(s.m, s.score, wb[s.m])) wb[s.m] = s.score; });
+  return { nick: (D.settings.nick || '').slice(0, 24), sport: D.settings.sport, bests: { ...D.pbs }, week: wk, weekBests: wb,
+    xp: xpIn(0), weekXp: xpIn(ws.getTime()), streak: streak(), sessions: D.sessions.length };
+}
+async function pushLB() {
+  if (!LB.db || !LB.uid || LB.ro) return;
+  const body = lbBody(), j = JSON.stringify(body);
+  if (j === LB.last) return;
+  if (LB.writing) { LB.again = true; return; }
+  LB.writing = true;
+  try { await LB.db.doc('board/' + LB.uid).set({ ...body, updated: Date.now() }); LB.last = j; }
+  catch (e) {
+    if (e && e.code === 'invalid_argument') LB.ro = true;
+    else if (e && e.code === 'unavailable') setTimeout(() => { LB.writing = false; pushLB(); }, 1500 + Math.random() * 1500);
+  }
+  LB.writing = false;
+  if (LB.again) { LB.again = false; pushLB(); }
+  refreshBoard();
+}
+async function initLB() {
+  if (!window.claude || typeof window.claude.use !== 'function') { LB.status = 'local'; return; }
+  try {
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!db || !user) { LB.status = 'off'; refreshBoard(); return; }
+    LB.db = db; LB.user = user; LB.uid = await user.id(); LB.isOwner = await user.isOwner();
+    if (!LB.uid) LB.ro = true;
+    const cw = await user.can('data.write'); if (cw === false) LB.ro = true;
+    LB.status = 'loading'; refreshBoard();
+    const timer = setTimeout(() => { if (LB.status === 'loading') { LB.status = 'slow'; refreshBoard(); } }, 10000);
+    db.collection('board').onSnapshot(snap => {
+      LB.rows = snap.docs.filter(d => d.exists).map(d => ({ id: d.id, ...d.data() }));
+      if (!snap.metadata.fromCache) { clearTimeout(timer); LB.status = 'live'; }
+      refreshBoard();
+    }, () => { clearTimeout(timer); LB.status = 'error'; refreshBoard(); });
+    pushLB();
+  } catch (e) { LB.status = 'off'; refreshBoard(); }
+}
+function refreshBoard() {
+  if ($('#scr-board').classList.contains('active')) renderBoard();
+  if ($('#scr-home').classList.contains('active')) renderHome();
+}
+function overallRank() {
+  if (!LB.uid) return null;
+  const sorted = [...LB.rows].sort((a, b) => (b.xp || 0) - (a.xp || 0));
+  const i = sorted.findIndex(r => r.id === LB.uid); return i < 0 ? null : i + 1;
+}
+let lbTab = 'xp', lbScope = 'all', lbTok = 0;
+async function renderBoard() {
+  const tok = ++lbTok;
+  $('#lbTabs').innerHTML = [['xp', '⭐ Overall XP'], ['streak', '🔥 Streak'], ...ORDER.map(m => [m, MODES[m].icon + ' ' + MODES[m].name])]
+    .map(([k, n]) => `<button data-lt="${k}" class="${k === lbTab ? 'sel' : ''}">${n}</button>`).join('');
+  document.querySelectorAll('#lbScope button').forEach(b => b.classList.toggle('sel', b.dataset.scope === lbScope));
+  $('#lbScope').style.display = lbTab === 'streak' ? 'none' : '';
+  const nick = $('#lbNick'); if (document.activeElement !== nick) nick.value = D.settings.nick || '';
+  const list = $('#lbList'), note = $('#lbNote');
+  const msg = t => { list.innerHTML = '<div class="lbmsg"></div>'; list.firstChild.textContent = t; };
+  note.textContent = 'Phones differ in screen and touch lag, so reaction-time boards favour faster phones. Memory, accuracy and XP boards are the fairest between devices.';
+  $('#lbMeTxt').textContent = LB.ro && LB.status !== 'local' && LB.status !== 'off'
+    ? 'You can see the board but your scores can’t post. Ask whoever shared this game to give you Editor access.'
+    : 'Your best scores sync automatically after each session.';
+  if (LB.status === 'local') return msg('The leaderboard works in the shared Claude link of this game. Open it from there to compete with friends.');
+  if (LB.status === 'off') return msg('Sign in to claude.ai to see and join the leaderboard.');
+  if (LB.status === 'init' || LB.status === 'loading') return msg('Loading leaderboard…');
+  if (LB.status === 'error') return msg('The leaderboard can’t be reached right now. Your scores are saved on this phone and will sync next time.');
+  const ws = dayKey(weekStart());
+  const val = r => {
+    if (lbTab === 'xp') return lbScope === 'week' ? (r.week === ws ? r.weekXp || 0 : 0) : r.xp || 0;
+    if (lbTab === 'streak') return r.streak || 0;
+    const src = lbScope === 'week' ? (r.week === ws ? r.weekBests : null) : r.bests;
+    return src && typeof src[lbTab] === 'number' ? src[lbTab] : null;
+  };
+  const hi = lbTab === 'xp' || lbTab === 'streak' || MODES[lbTab].hi;
+  const rows = LB.rows.map(r => ({ r, v: val(r) })).filter(x => x.v != null && (lbTab !== 'xp' || x.v > 0 || x.r.id === LB.uid))
+    .sort((a, b) => hi ? b.v - a.v : a.v - b.v);
+  if (!rows.length) return msg(lbScope === 'week' ? 'No scores this week yet. Be first!' : 'No scores yet. Play a round to get on the board.');
+  const ps = await LB.user.profiles(rows.map(x => x.r.id));
+  if (tok !== lbTok) return;
+  list.innerHTML = '';
+  rows.forEach((x, i) => {
+    const p = ps[x.r.id] || {}, row = document.createElement('div');
+    row.className = 'lbrow' + (x.r.id === LB.uid ? ' me' : '');
+    const rk = document.createElement('span'); rk.className = 'rk'; rk.textContent = ['🥇', '🥈', '🥉'][i] || String(i + 1);
+    const img = document.createElement('img'); img.alt = ''; if (p.avatarUrl) img.src = p.avatarUrl;
+    const nm = document.createElement('span'); nm.className = 'nm';
+    const b = document.createElement('b'); b.textContent = (typeof x.r.nick === 'string' && x.r.nick) || p.name || 'Player';
+    const sm = document.createElement('small');
+    const sp = SPORTS[x.r.sport]; const xr = rankFor(x.r.xp || 0);
+    sm.textContent = (x.r.id === LB.uid ? 'You · ' : '') + (sp ? sp.icon + ' ' + sp.name + ' · ' : '') + xr.name;
+    nm.append(b, sm);
+    const v = document.createElement('span'); v.className = 'val';
+    v.textContent = lbTab === 'xp' ? R(x.v).toLocaleString() + ' XP' : lbTab === 'streak' ? x.v + ' days' : fmtS(lbTab, x.v);
+    row.append(rk, img, nm, v); list.append(row);
+  });
+  if (LB.isOwner && LB.rows.length < 2) {
+    const h = document.createElement('div'); h.className = 'lbmsg';
+    h.textContent = 'Invite friends: open this page’s Share menu and add them by email as Editor, so their scores can post here.';
+    list.append(h);
+  }
+}
+$('#lbTabs').addEventListener('click', e => { const b = e.target.closest('[data-lt]'); if (!b) return; lbTab = b.dataset.lt; renderBoard(); });
+$('#lbScope').addEventListener('click', e => { const b = e.target.closest('[data-scope]'); if (!b) return; lbScope = b.dataset.scope; renderBoard(); });
+function saveNick() { const v = $('#lbNick').value.trim().slice(0, 24); if (v === (D.settings.nick || '')) return; D.settings.nick = v; save(); pushLB(); renderBoard(); }
+$('#lbNickSave').addEventListener('click', saveNick);
+$('#lbNick').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#lbNick').blur(); saveNick(); } });
+
 /* ================= INIT ================= */
 applyHand();
 applySport();
 if (D.settings.onboarded) renderHome(); else { renderWelcome(); show('welcome'); }
+initLB();
 </script>
 </body>
 </html>
