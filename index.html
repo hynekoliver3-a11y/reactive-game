@@ -11,12 +11,12 @@
   --bg:#03172a;--bg2:#062640;--card:#0a3256;--card2:#0e3f6b;--line:#17527f;
   --accent:#3cc8ff;--text:#eaf7ff;--muted:#8db4cf;
   --green:#2fe28c;--yellow:#ffd23f;--red:#ff4d5e;--blue:#3c9bff;
-  --fly:#a26bff;--back:#3c9bff;--breast:#2fe28c;--free:#ff9a3c;
+  --fly:#a26bff;--sel:#0d4670;--sunk:#082a48;--grad1:#05284a;--grad2:#03172a;--back:#3c9bff;--breast:#2fe28c;--free:#ff9a3c;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overscroll-behavior:none}
-body{background:linear-gradient(180deg,#05284a 0%,#03172a 55%) fixed}
+body{background:linear-gradient(180deg,var(--grad1) 0%,var(--grad2) 55%) fixed}
 h1,h2,h3{margin:0}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 .g{color:var(--green)}.y{color:var(--yellow)}.r{color:var(--red)}.b{color:var(--blue)}.m{color:var(--muted)}
@@ -65,11 +65,11 @@ small,.small{color:var(--muted);font-size:.85rem}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .lvl{border:2px solid var(--line);border-radius:14px;min-height:64px;padding:8px 4px;font-weight:800}
 .lvl small{display:block;font-weight:500;font-size:.7rem}
-.lvl.sel{border-color:var(--accent);background:#0d4670}
+.lvl.sel{border-color:var(--accent);background:var(--sel)}
 .lvl.lock{opacity:.45}
 .seg{display:flex;gap:6px;margin-top:8px}
 .seg button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--line);font-weight:800}
-.seg button.sel{border-color:var(--accent);background:#0d4670}
+.seg button.sel{border-color:var(--accent);background:var(--sel)}
 input[type=range]{width:100%;height:44px;accent-color:var(--accent)}
 label.lab{display:flex;justify-content:space-between;font-weight:700;margin-top:10px}
 
@@ -125,18 +125,18 @@ body.lefty #zones{direction:rtl}
 .kv{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-variant-numeric:tabular-nums}
 .kv span:nth-child(even){font-weight:800;text-align:right}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chip{background:#082a48;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-weight:800;font-size:.9rem;font-variant-numeric:tabular-nums}
+.chip{background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-weight:800;font-size:.9rem;font-variant-numeric:tabular-nums}
 .banner{border-radius:14px;padding:12px;font-weight:800;text-align:center;margin-top:12px}
-.banner.unlock{background:#0d4d33;color:var(--green)}
-.banner.pb{background:#4d3d0d;color:var(--yellow)}
-.banner.dq{background:#4d0d15;color:#ffb3bb}
+.banner.unlock{background:rgba(47,226,140,.16);color:var(--green)}
+.banner.pb{background:rgba(255,210,63,.16);color:var(--yellow)}
+.banner.dq{background:rgba(255,77,94,.16);color:var(--red)}
 
 /* STATS */
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .tabs button{flex:none;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);font-weight:700;white-space:nowrap}
-.tabs button.sel{border-color:var(--accent);background:#0d4670}
+.tabs button.sel{border-color:var(--accent);background:var(--sel)}
 .stats4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#082a48;border-radius:14px;padding:12px}
+.stat{background:var(--sunk);border-radius:14px;padding:12px}
 .stat b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
 canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
 
@@ -187,13 +187,13 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
 .plan h3{font-size:1.05rem}
 .plan .int{font-size:.85rem;color:var(--muted);margin:4px 0 10px;line-height:1.4}
 .plan-list{display:flex;flex-wrap:wrap;gap:6px}
-.pchip{display:flex;align-items:center;gap:6px;background:#082a48;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-weight:700;font-size:.88rem}
+.pchip{display:flex;align-items:center;gap:6px;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-weight:700;font-size:.88rem}
 .pchip.done{border-color:var(--green);color:var(--green)}
 .badge{display:inline-block;border-radius:8px;padding:2px 8px;font-size:.75rem;font-weight:800;margin-left:6px;vertical-align:middle}
-.badge.g{background:#0d4d33}.badge.y{background:#4d3d0d}.badge.r{background:#4d0d15}.badge.b{background:#0d2f4d}
+.badge.g{background:rgba(47,226,140,.22)}.badge.y{background:rgba(255,210,63,.25)}.badge.r{background:rgba(255,77,94,.22)}.badge.b{background:rgba(60,155,255,.22)}
 .sports{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .sports button{min-height:72px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:1rem}
-.sports button.sel{border-color:var(--accent);background:#0d4670}
+.sports button.sel{border-color:var(--accent);background:var(--sel)}
 .lvlbar{height:6px;border-radius:3px;background:#123a5c;margin-top:6px;overflow:hidden}
 .lvlbar i{display:block;height:100%;background:var(--accent)}
 .homerow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -203,10 +203,10 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
 .lbbtn b{display:block;font-size:1.05rem}
 .toggle{display:flex;gap:6px;margin:10px 0}
 .toggle button{flex:1;min-height:42px;border-radius:12px;border:2px solid var(--line);font-weight:800}
-.toggle button.sel{border-color:var(--accent);background:#0d4670}
+.toggle button.sel{border-color:var(--accent);background:var(--sel)}
 .lbrow{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
 .lbrow:last-child{border-bottom:0}
-.lbrow.me{background:#0d4670;border-radius:12px;padding:10px 8px}
+.lbrow.me{background:var(--sel);border-radius:12px;padding:10px 8px}
 .lbrow .rk{width:30px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums}
 .lbrow img{width:34px;height:34px;border-radius:50%;flex:none;background:#123a5c}
 .lbrow .nm{flex:1;min-width:0}
@@ -214,8 +214,35 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
 .lbrow .val{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lbmsg{color:var(--muted);font-size:.9rem;line-height:1.45;padding:8px 0}
 .nickrow{display:flex;gap:8px;margin-top:8px}
-.nickrow input{flex:1;min-width:0;min-height:48px;border-radius:12px;border:2px solid var(--line);background:#082a48;color:var(--text);padding:0 12px;font:inherit;font-size:1rem}
+.nickrow input{flex:1;min-width:0;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--sunk);color:var(--text);padding:0 12px;font:inherit;font-size:1rem}
 .nickrow button{min-height:48px;padding:0 16px;border-radius:12px;background:var(--accent);color:#02223a;font-weight:800}
+html[data-rl="light"]{--bg:#eef5fa;--card:#ffffff;--card2:#e3eef7;--line:#c5d9e8;--text:#0b2236;--muted:#4f6b80;--accent:#1fa8e6;
+  --green:#0f9a59;--yellow:#9a7300;--red:#d22b40;--blue:#2273d6;--sel:#d5ebfa;--sunk:#f1f6fa;--grad1:#e3f0f9;--grad2:#eef5fa;color-scheme:light}
+html[data-rl="dark"]{color-scheme:dark}
+html[data-rl="light"] .light{background:#d5e6f3;border-color:#b5cfe3}
+html[data-rl="light"] .sw,html[data-rl="light"] .lvlbar,html[data-rl="light"] .lbrow img{background:#c9dcea}
+.heat-h,.heat{max-width:300px;margin-left:auto;margin-right:auto}
+html[data-rl-size="large"]{font-size:18px}
+#scr-game,#fsOv,#cele{--text:#eaf7ff;--muted:#8db4cf;--green:#2fe28c;--yellow:#ffd23f;--red:#ff4d5e;--blue:#3c9bff;--card:#0a3256;--line:#17527f;--accent:#3cc8ff;color:var(--text)}
+#scr-game{background:#03172a}
+#flash.decoy{opacity:1;background:#ffd23f}
+#flash.decoy.pale{background:#d9e4ff}
+#lr{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:10px;z-index:4}
+#lr button{min-height:88px;border-radius:18px;background:rgba(10,50,86,.85);border:2px solid #17527f;font-weight:900;font-size:1.2rem}
+#lr button.ok{background:var(--green);color:#02223a}#lr button.bad{background:var(--red)}
+#coach{position:fixed;inset:0;background:rgba(0,10,20,.75);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+#coach.on{display:flex}#coach .card{max-width:420px;width:100%}
+#coach .ci{font-size:3rem;line-height:1}#coach h3{margin:8px 0}#coach p{line-height:1.5}
+.heat-h,.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.heat-h{margin-top:12px;font-size:.7rem;color:var(--muted);text-align:center}
+.heat{margin-top:4px}
+.heat i{aspect-ratio:1;border-radius:5px;background:var(--sunk);border:1px solid var(--line)}
+.heat i.g{background:var(--green);border-color:transparent}.heat i.y{background:var(--yellow);border-color:transparent}
+.heat i.r{background:var(--red);border-color:transparent}.heat i.b{background:var(--blue);border-color:transparent}
+.heat i.f{opacity:.25}.heat i.t{outline:2px solid var(--accent)}
+.insight{margin-top:12px;line-height:1.5;font-size:.9rem}
+.chal h3{font-size:1.05rem}.chal p{margin:4px 0;line-height:1.4}
+.atrisk{color:var(--yellow);font-weight:800}
 </style>
 </head>
 <body>
@@ -230,6 +257,7 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
     <div class="streak" id="homeStreak"></div>
   </button>
   <div class="card plan" id="planCard"></div>
+  <div class="card chal" id="chalCard"></div>
   <div id="modeGrid"></div>
   <button class="card lbbtn" id="toBoard"><span class="big">🏆</span><span style="flex:1"><b>Friends leaderboard</b><small id="homeBoardTxt">Compete with friends on every drill</small></span><span>›</span></button>
   <div class="row">
@@ -284,9 +312,10 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
     <div class="cnt" id="gCount"></div>
   </div>
   <div id="stage">
-    <canvas id="cv" data-for="wall periph breath"></canvas>
-    <div id="light" data-for="gonogo"></div>
-    <div id="zones" data-for="choice"></div>
+    <canvas id="cv" data-for="wall periph breath readplay readserve"></canvas>
+    <div id="light" data-for="gonogo calib"></div>
+    <div id="zones" data-for="choice combo"></div>
+    <div id="lr" data-for="readserve"><button data-side="left">◀ LEFT</button><button data-side="right">RIGHT ▶</button></div>
     <div id="pad" data-for="periph"><div class="padg">
       <button data-dir="top">▲</button><button data-dir="left">◀</button>
       <button data-dir="right">▶</button><button data-dir="bottom">▼</button>
@@ -294,7 +323,7 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
     <div id="mgrid" data-for="seq pattern"></div>
     <div id="stroop" data-for="stroop"><div id="swCue"></div><div id="swWord"></div><div id="swBtns"></div></div>
     <div id="tapz" data-for="tap"></div>
-    <div id="flash" data-for="start ready"></div>
+    <div id="flash" data-for="start ready holdstart"></div>
     <div class="center"><div id="stMsg"></div><div id="stBig"></div><div id="stSub"></div></div>
     <div id="stCd"></div>
   </div>
@@ -349,6 +378,10 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
     <div class="top" style="margin:0"><h3 style="flex:1">Readiness</h3><span class="streak" id="sStreak"></span></div>
     <p class="small" style="margin:4px 0 0">Median reaction per check, coloured by readiness. Dashed line = current 7-day baseline.</p>
     <canvas class="chart" id="rChart"></canvas>
+    <div class="heat-h"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+    <div class="heat" id="rHeat"></div>
+    <p class="small" style="margin:6px 0 0">Last 8 weeks of readiness checks.</p>
+    <div class="insight" id="rInsight"></div>
   </div>
 </section>
 
@@ -361,7 +394,8 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
     <p class="small" id="lbMeTxt" style="margin:8px 0 0"></p>
   </div>
   <div class="tabs" id="lbTabs"></div>
-  <div class="toggle" id="lbScope"><button data-scope="all">All-time</button><button data-scope="week">This week</button></div>
+  <div class="toggle" id="lbScope"><button data-scope="all">All-time</button><button data-scope="week">This week</button><button data-scope="imp">Improvement</button></div>
+  <p class="small" id="lbHint" style="margin:0 0 4px"></p>
   <div class="card" id="lbList"></div>
   <p class="note" id="lbNote"></p>
 </section>
@@ -372,12 +406,24 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
   <div class="card">
     <div class="set" style="display:block;padding:10px 0"><b>Sport</b><div class="seg wrap" id="sportSeg"></div></div>
     <div class="set"><b>Sound</b><button class="sw" data-set="sound" aria-label="Sound"></button></div>
+    <div class="set" style="display:block;padding:10px 0"><label class="lab" style="margin:0"><span>Sound volume</span><span id="volVal"></span></label><input type="range" id="volR" min="0" max="100" step="5"></div>
+    <div class="set" style="display:block;padding:10px 0"><b>Vibration strength</b><div class="seg" id="vibSeg"></div></div>
+    <div class="set" style="display:block;padding:10px 0"><b>Theme</b><div class="seg" id="themeSeg"></div></div>
+    <div class="set" style="display:block;padding:10px 0"><b>Text size</b><div class="seg" id="sizeSeg"></div></div>
     <div class="set"><b>Vibration</b><button class="sw" data-set="vib" aria-label="Vibration"></button></div>
     <div class="set" style="display:block;padding:10px 0"><b>Phone lag allowance</b>
       <p class="small" style="margin:4px 0 0;line-height:1.4">Phone screens and touchscreens add about 50–100 ms to every reaction. This shifts the green/yellow/red colours by that much. Your times are always shown and saved unadjusted.</p>
-      <div class="seg" id="lagSeg"></div></div>
+      <div class="seg" id="lagSeg"></div>
+      <button class="btn ghost" id="calBtn">Measure my phone's lag (20 s)</button>
+      <p class="small" id="calRes" style="margin:6px 0 0"></p></div>
     <div class="set" style="display:block;padding:10px 0"><b>Layout</b>
       <div class="seg" id="handSeg"><button data-hand="left">Left-handed</button><button data-hand="right">Right-handed</button></div></div>
+  </div>
+  <div class="card">
+    <b>Daily reminder</b>
+    <p class="small" style="margin:4px 0 0;line-height:1.4">Adds a repeating daily event with an alert to your phone's calendar, with a link back to the game.</p>
+    <div class="nickrow"><input type="time" id="remTime" value="07:30" aria-label="Reminder time"><button id="remBtn">Add to calendar</button></div>
+    <p class="small" id="remMsg" style="margin:6px 0 0"></p>
   </div>
   <button class="btn danger" id="resetBtn">Reset all data</button>
   <p class="note">No sound on iPhone? Turn off silent mode with the switch on the side of the phone. iOS mutes web audio when it is on.</p>
@@ -390,6 +436,7 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
   <p id="mdText" class="small" style="line-height:1.45"></p>
   <div class="row"><button class="btn ghost" id="mdNo">Cancel</button><button class="btn danger" id="mdYes">Delete</button></div>
 </div></div>
+<div id="coach"><div class="card"><div class="ci" id="coIcon"></div><h3 id="coTitle"></h3><p id="coHow"></p><p class="small" id="coTip"></p><p class="small" id="coGood"></p><button class="btn" id="coOk">Got it — let’s go</button></div></div>
 <div id="cele"><canvas id="celeCv"></canvas><div class="msg"><b id="celeT"></b><span id="celeS"></span></div></div>
 
 <script>
@@ -397,14 +444,14 @@ canvas.chart{width:100%;height:190px;display:block;margin-top:8px}
 /* ================= DATA ================= */
 const KEY = 'reflexLane.v1';
 const DEFAULTS = () => ({ sessions: [], ready: [], bonus: [], pbs: {}, levels: {}, sel: {},
-  settings: { sound: true, vib: true, hand: 'right', bpm: 60, breathEvery: 3, sport: 'general', lag: 60, onboarded: false } });
+  settings: { sound: true, vib: true, hand: 'right', bpm: 60, breathEvery: 3, sport: 'general', lag: 60, onboarded: false, vol: 80, vibStr: 'normal', theme: 'dark', size: 'normal', remTime: '07:30' }, seen: {} });
 function load() {
   const d = DEFAULTS();
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (s && typeof s === 'object') {
       for (const k of ['sessions', 'ready', 'bonus']) if (Array.isArray(s[k])) d[k] = s[k];
-      for (const k of ['pbs', 'levels', 'sel']) if (s[k] && typeof s[k] === 'object') d[k] = s[k];
+      for (const k of ['pbs', 'levels', 'sel', 'seen']) if (s[k] && typeof s[k] === 'object') d[k] = s[k];
       if (s.settings) { Object.assign(d.settings, s.settings); if (!s.settings.sport) d.settings.sport = 'swim'; if (s.settings.onboarded == null) d.settings.onboarded = true; }
     }
   } catch (e) {}
@@ -456,11 +503,47 @@ MODES.pattern = { name: 'Play Recall', icon: '🗺️', short: 'Memorise positio
   how: 'A pattern of squares flashes briefly — like reading positions on the field. Tap every square that was lit, in any order. Each success adds one square. Two lives.',
   levels: ['4×4 · 1.0 s', '5×5 · 0.8 s', '5×5 · 0.55 s'], target: 'Unlock next level: recall 8 or more.',
   metric: 'Most squares recalled' };
+MODES.holdstart = { name: 'Hold Your Start', icon: '🛑', short: 'Ignore fake signals, go on the real one',
+  how: 'Wait for the real start: a WHITE flash together with the beep. Fake flickers and noises come first — tapping on one is a false start (+50 ms on your score). Trains staying set under pressure, like a sprint or swim start.',
+  levels: ['1 fake max', '2 fakes · sounds too', '3 fakes · pale flicker'], target: 'Unlock next level: no false starts in the round.',
+  metric: 'Median + 50 ms per false start' };
+MODES.readplay = { name: 'Read the Play', icon: '🧭', short: 'Find the open teammate at a glance',
+  how: 'The field flashes: teammates in blue, defenders in red. The defenders disappear quickly — tap the teammate who was NOT marked. Trains scanning and fast decisions.',
+  levels: ['0.9 s look', '0.6 s look', '0.4 s look'], target: 'Unlock next level: ≥ 90% accuracy.',
+  metric: 'Median decision + 40 ms per error' };
+MODES.readserve = { name: 'Read the Serve', icon: '🎾', short: 'Predict where the ball lands',
+  how: 'A ball flies toward you and vanishes early in its flight. Tap LEFT or RIGHT for the side it will land on. Trains reading the opponent’s shot from early ball flight.',
+  levels: ['Half the flight', '38% of the flight', '28% of the flight'], target: 'Unlock next level: ≥ 90% accuracy.',
+  metric: 'Median decision + 40 ms per error' };
+MODES.combo = { name: 'Combo Recall', icon: '🥊', short: 'Remember and repeat punch combos', unit: 'moves', hi: true,
+  how: 'A combo plays move by move (jab, cross, hook, slip). Repeat it in order. Each success adds one move. Two lives. Level 3 shuffles the pads before you answer.',
+  levels: ['Slow', 'Fast', 'Fast + shuffled pads'], target: 'Unlock next level: a 6-move combo or longer.',
+  metric: 'Longest combo' };
+const SPORT_DRILLS = { general: ['holdstart', 'readplay', 'readserve', 'combo'], swim: ['holdstart'], run: ['holdstart'],
+  team: ['readplay'], racket: ['readserve'], combat: ['combo'] };
+const catModes = c => c.sport ? SPORT_DRILLS[D.settings.sport] || SPORT_DRILLS.general : c.modes;
+const TIPS = {
+  start: 'Relax and wait for the signal instead of guessing. Starts are won by not anticipating.',
+  choice: 'Hover your thumb between the zones and take in the whole screen.',
+  periph: 'Soft focus on the dot. Don’t move your eyes to the edges — that’s the skill.',
+  gonogo: 'Speed only counts on green. One false tap costs more than a slow go.',
+  stroop: 'Name the ink colour in your head. Accuracy beats speed here.',
+  tap: 'Small, relaxed movements from the fingertip. Use the same finger every day.',
+  seq: 'Chunk the sequence into groups of three, like a phone number.',
+  pattern: 'See the shape the squares make, not each square one by one.',
+  wall: 'Read the speed early, then commit. Don’t wait to see the contact.',
+  breath: 'Tap on the beat, not after it. Feel the rhythm instead of reacting to it.',
+  holdstart: 'Only the white flash with the beep is real. The fakes are close on purpose.',
+  readplay: 'Scan for the blue player with no red marker next to them. The picture vanishes fast.',
+  readserve: 'Read the direction in the first few frames — the ball disappears before it lands.',
+  combo: 'Say the combo under your breath as it plays: jab-cross-hook.'
+};
 const CATS = [
   { name: 'Reaction', modes: ['start', 'choice', 'periph'] },
   { name: 'Nervous system & control', modes: ['gonogo', 'stroop', 'tap'] },
   { name: 'Memory', modes: ['seq', 'pattern'] },
-  { name: 'Timing & rhythm', modes: ['wall', 'breath'] }
+  { name: 'Timing & rhythm', modes: ['wall', 'breath'] },
+  { name: 'Sport drills', sport: true, modes: ['holdstart', 'readplay', 'readserve', 'combo'] }
 ];
 const ORDER = CATS.flatMap(c => c.modes);
 
@@ -504,7 +587,8 @@ const TARGET = {
   periph: r => r.acc >= 0.9,
   choice: r => r.acc >= 0.9,
   breath: r => r.score != null && r.score <= 35 && r.misses === 0,
-  stroop: r => r.acc >= 0.9, tap: r => !!r.pass, seq: r => !!r.pass, pattern: r => !!r.pass
+  stroop: r => r.acc >= 0.9, tap: r => !!r.pass, seq: r => !!r.pass, pattern: r => !!r.pass,
+  holdstart: r => !!r.pass, readplay: r => r.acc >= 0.9, readserve: r => r.acc >= 0.9, combo: r => !!r.pass
 };
 const lvlMax = m => Math.min(3, D.levels[m] || 1);
 
@@ -527,7 +611,9 @@ const pct = v => v == null ? '—' : R(v * 100) + '%';
 const SCORE_CLS = { start: rtCls, gonogo: rtCls, periph: rtCls, choice: rtCls,
   wall: v => v <= 30 ? 'g' : v <= 60 ? 'y' : 'r', breath: v => v <= 30 ? 'g' : v <= 60 ? 'y' : 'r',
   stroop: v => lagAdj(v) < 600 ? 'g' : lagAdj(v) <= 800 ? 'y' : 'r', tap: v => v >= 65 ? 'g' : v >= 50 ? 'y' : 'r',
-  seq: v => v >= 7 ? 'g' : v >= 5 ? 'y' : 'r', pattern: v => v >= 8 ? 'g' : v >= 6 ? 'y' : 'r' };
+  seq: v => v >= 7 ? 'g' : v >= 5 ? 'y' : 'r', pattern: v => v >= 8 ? 'g' : v >= 6 ? 'y' : 'r',
+  holdstart: v => rtCls(v), readplay: v => lagAdj(v) < 650 ? 'g' : lagAdj(v) <= 900 ? 'y' : 'r',
+  readserve: v => lagAdj(v) < 700 ? 'g' : lagAdj(v) <= 950 ? 'y' : 'r', combo: v => v >= 6 ? 'g' : v >= 4 ? 'y' : 'r' };
 const unitOf = m => MODES[m].unit || 'ms';
 const fmtS = (m, v) => v == null ? '—' : R(v) + ' ' + unitOf(m);
 const isBetter = (m, a, b) => b == null || (MODES[m].hi ? a > b : a < b);
@@ -553,7 +639,8 @@ const soundOn = () => D.settings.sound && actx && actx.state === 'running';
 function tone(freq, dur, o = {}) {
   if (!soundOn()) return null;
   try {
-    const t0 = o.at || actx.currentTime, vol = o.vol ?? 0.25;
+    const t0 = o.at || actx.currentTime, vol = (o.vol ?? 0.25) * ((D.settings.vol ?? 80) / 100);
+    if (vol <= 0) return t0;
     const osc = actx.createOscillator(), g = actx.createGain();
     osc.type = o.type || 'square'; osc.frequency.value = freq;
     g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.004);
@@ -571,7 +658,7 @@ function decoy() {
       const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
     }
     const s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
-    s.buffer = noiseBuf; f.type = 'bandpass'; f.frequency.value = rand(600, 2400); f.Q.value = 1.5; g.gain.value = 0.6;
+    s.buffer = noiseBuf; f.type = 'bandpass'; f.frequency.value = rand(600, 2400); f.Q.value = 1.5; g.gain.value = 0.6 * ((D.settings.vol ?? 80) / 100);
     s.connect(f); f.connect(g); g.connect(actx.destination); s.start();
   } catch (e) {}
 }
@@ -579,7 +666,11 @@ function decoy() {
 function outTs() { try { if (actx.getOutputTimestamp) { const t = actx.getOutputTimestamp(); if (t && t.performanceTime > 0 && t.contextTime > 0) return t; } } catch (e) {} return null; }
 function ctxToPerf(c) { const t = outTs(); if (t) return t.performanceTime + (c - t.contextTime) * 1000; return performance.now() + (c - actx.currentTime + (actx.outputLatency || actx.baseLatency || 0)) * 1000; }
 function perfToCtx(p) { const t = outTs(); if (t) return t.contextTime + (p - t.performanceTime) / 1000; return actx.currentTime + (p - performance.now()) / 1000 - (actx.outputLatency || actx.baseLatency || 0); }
-function vib(p) { if (D.settings.vib && navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} } }
+function vib(p) {
+  if (!D.settings.vib || !navigator.vibrate) return;
+  const k = { light: 0.5, normal: 1, strong: 1.7 }[D.settings.vibStr] || 1;
+  try { navigator.vibrate(Array.isArray(p) ? p.map((v, i) => i % 2 ? v : Math.round(v * k)) : Math.round(p * k)); } catch (e) {}
+}
 let wake = null;
 async function wakeOn() { try { if ('wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch (e) {} }
 function wakeOff() { try { wake && wake.release(); } catch (e) {} wake = null; }
@@ -630,9 +721,9 @@ stage.addEventListener('pointerdown', e => {
   if (run && run.onTap) run.onTap(t, e);
 }, { passive: false });
 stage.addEventListener('contextmenu', e => e.preventDefault());
-$('#quit').addEventListener('click', () => { const m = curMode; abortRun(); if (m && m !== 'ready') openMode(m); else show('home'); });
+$('#quit').addEventListener('click', () => { const m = curMode; abortRun(); if (m && MODES[m]) openMode(m); else show(m === 'calib' ? 'settings' : 'home'); });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && run) { const m = curMode; abortRun(); if (m && m !== 'ready') openMode(m); else show('home'); }
+  if (document.hidden && run) { const m = curMode; abortRun(); if (m && MODES[m]) openMode(m); else show(m === 'calib' ? 'settings' : 'home'); }
 });
 
 const ui = {
@@ -651,7 +742,7 @@ function enterStage(mode, title) {
   show('game'); stage.dataset.mode = mode;
   $('#gTitle').textContent = title;
   stage.querySelectorAll('[data-for]').forEach(el => { el.style.display = el.dataset.for.split(' ').includes(mode) ? '' : 'none'; });
-  ui.clear(); ui.count(''); ui.hud(''); flash(false); setLight('');
+  ui.clear(); ui.count(''); ui.hud(''); flash(false); $('#flash').className = ''; setLight('');
   fitCanvas(); cx2d.clearRect(0, 0, CW, CH); measureFrame(); wakeOn();
 }
 async function countdown(r) {
@@ -944,8 +1035,9 @@ async function runPeriph(r, lvl) {
 /* ================= MODE 5: CHOICE ================= */
 const STROKES = [{ k: 'fly', n: 'FLY', c: 'var(--fly)' }, { k: 'back', n: 'BACK', c: 'var(--back)' },
   { k: 'breast', n: 'BREAST', c: 'var(--breast)' }, { k: 'free', n: 'FREE', c: 'var(--free)' }];
-function buildZones() {
-  STROKES.forEach((s, i) => { s.n = SPORT().choice[i]; });
+function buildZones(labels) {
+  labels = labels || SPORT().choice;
+  STROKES.forEach((s, i) => { s.n = labels[i]; });
   $('#zones').innerHTML = STROKES.map((s, i) => `<button class="zone" data-z="${i}" style="background:${s.c};color:${s.c}"><span>${s.n}</span></button>`).join('');
 }
 async function runChoice(r, lvl) {
@@ -1243,11 +1335,242 @@ async function runPattern(r, lvl) {
     chips: log.map(x => ({ t: x.k + (x.ok ? ' ✓' : ' ✗'), c: x.ok ? 'g' : 'r' })) };
 }
 
-const RUNNERS = { start: runStart, gonogo: runGoNogo, wall: runWall, periph: runPeriph, choice: runChoice, breath: runBreath,
+/* ================= SPORT DRILL: HOLD YOUR START ================= */
+function flashCls(c) { $('#flash').className = c; }
+async function runHold(r, lvl) {
+  const maxD = [1, 2, 3][lvl - 1], tr = [];
+  for (let i = 0; i < 10; i++) {
+    ui.count((i + 1) + '/10'); ui.clear(); ui.msg(SPORT().start);
+    const delay = rand(2000, 4500);
+    const o = await r.promise(done => {
+      let phase = 'wait', stimT = 0, fin = false;
+      const end = v => { if (fin) return; fin = true; r.onTap = null; flashCls(''); done(v); };
+      r.onTap = t => {
+        if (phase !== 'live') return end({ fs: true });
+        const rt = t - stimT; end(rt < 100 ? { fs: true } : { rt });
+      };
+      const nd = Math.floor(Math.random() * (maxD + 1));
+      for (let k = 0; k < nd; k++) r.timeout(() => {
+        if (fin || phase !== 'wait') return;
+        if (lvl >= 2 && soundOn() && Math.random() < 0.5) decoy();
+        else { flashCls(lvl >= 3 ? 'decoy pale' : 'decoy'); r.timeout(() => { if (!fin && phase === 'wait') flashCls(''); }, lvl >= 3 ? 60 : 90); }
+      }, rand(500, delay - 450));
+      r.timeout(() => {
+        phase = 'pending';
+        onDrawn(r, () => !fin, () => { flashCls('on'); ui.msg(''); tone(1000, 0.28, { vol: 0.32 }); },
+          t2 => { stimT = t2; phase = 'live'; r.timeout(() => { if (!fin) flashCls(''); }, 140); });
+        r.timeout(() => end({ miss: true }), 2600);
+      }, delay);
+    });
+    tr.push(o);
+    if (o.fs) await falseStartScreen(r, '+50 ms');
+    else if (o.miss) await feedback(r, '—', 'r', 'No reaction');
+    else { vib(15); await feedback(r, R(o.rt), rtCls(o.rt), 'ms'); }
+  }
+  const rts = tr.filter(t => t.rt != null).map(t => t.rt), fsN = tr.filter(t => t.fs).length, med = median(rts);
+  return { score: med == null ? null : med + 50 * fsN, n: 10, errors: fsN + tr.filter(t => t.miss).length, pass: fsN === 0 && rts.length >= 8,
+    lines: [['Score (median + penalty)', fmt(med == null ? null : med + 50 * fsN) + ' ms'], ['Median reaction', fmt(med) + ' ms'],
+      ['False starts', fsN], ['Best', fmt(rts.length ? Math.min(...rts) : null) + ' ms']],
+    chips: tr.map(t => t.fs ? { t: 'FS', c: 'r' } : t.miss ? { t: 'miss', c: 'r' } : { t: R(t.rt), c: rtCls(t.rt) }) };
+}
+
+/* ================= SPORT DRILL: READ THE PLAY ================= */
+async function runReadPlay(r, lvl) {
+  const show = [900, 600, 400][lvl - 1], res = [];
+  const draw = (mates, defs) => {
+    const c = cx2d; c.fillStyle = '#1f7a3e'; c.fillRect(0, 0, CW, CH);
+    c.fillStyle = 'rgba(255,255,255,.05)'; for (let y = 0; y < CH; y += 48) c.fillRect(0, y, CW, 24);
+    c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 2; c.strokeRect(10, 10, CW - 20, CH - 20);
+    c.beginPath(); c.moveTo(10, CH * 0.45); c.lineTo(CW - 10, CH * 0.45); c.stroke();
+    c.beginPath(); c.arc(CW / 2, CH * 0.45, 40, 0, 7); c.stroke();
+    c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(CW / 2, CH * 0.88, 16, 0, 7); c.fill();
+    c.fillStyle = '#02121f'; c.font = '800 11px system-ui'; c.textAlign = 'center'; c.fillText('YOU', CW / 2, CH * 0.88 + 4);
+    (defs || []).forEach(d => { c.fillStyle = '#ff4d5e'; c.beginPath(); c.arc(d.x, d.y, 14, 0, 7); c.fill(); });
+    (mates || []).forEach(m => { c.fillStyle = '#3c9bff'; c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.arc(m.x, m.y, 17, 0, 7); c.fill(); c.stroke(); });
+  };
+  for (let i = 0; i < 10; i++) {
+    ui.count((i + 1) + '/10'); draw(null, null); ui.msg('Ready…');
+    const slots = [[0.18, 0.2], [0.82, 0.2], [0.26, 0.6], [0.74, 0.6]];
+    const mates = slots.map(([x, y]) => ({ x: (x + rand(-0.05, 0.05)) * CW, y: (y + rand(-0.04, 0.04)) * CH }));
+    const open = Math.floor(Math.random() * 4), defs = [];
+    mates.forEach((m, k) => { if (k === open) return; const a = rand(0, Math.PI * 2); defs.push({ x: m.x + Math.cos(a) * 30, y: m.y + Math.sin(a) * 30 }); });
+    for (let k = 0; k < (lvl >= 2 ? 2 : 1); k++) {
+      let x; do { x = rand(0.15, 0.85) * CW; } while (Math.abs(x - mates[open].x) < CW * 0.25);
+      defs.push({ x, y: CH * rand(0.35, 0.5) });
+    }
+    const o = await r.promise(done => {
+      let phase = 'wait', stimT = 0, fin = false;
+      const end = v => { if (fin) return; fin = true; r.onTap = null; done(v); };
+      r.onTap = (t, e) => {
+        if (phase !== 'live') return end({ out: 'early' });
+        const rc = cv.getBoundingClientRect(), x = e.clientX - rc.left, y = e.clientY - rc.top;
+        let bi = -1, bd = 1e9; mates.forEach((m, k) => { const d = Math.hypot(m.x - x, m.y - y); if (d < bd) { bd = d; bi = k; } });
+        if (bd > 75) return;
+        if (t - stimT < 100) return end({ out: 'early' });
+        end({ out: bi === open ? 'hit' : 'wrong', rt: t - stimT });
+      };
+      r.timeout(() => {
+        ui.msg(''); phase = 'pending';
+        onDrawn(r, () => !fin, () => draw(mates, defs), t2 => {
+          stimT = t2; phase = 'live';
+          r.timeout(() => { if (!fin) draw(mates, null); }, show - (performance.now() - t2));
+          r.timeout(() => end({ out: 'miss' }), show + 2500);
+        });
+      }, rand(1500, 3500));
+    });
+    draw(mates, defs);
+    const c = cx2d; c.strokeStyle = '#2fe28c'; c.lineWidth = 4; c.beginPath(); c.arc(mates[open].x, mates[open].y, 26, 0, 7); c.stroke();
+    res.push(o);
+    if (o.out === 'hit') { vib(15); await feedback(r, R(o.rt), SCORE_CLS.readplay(o.rt), 'Open man ✓', 900); }
+    else { vib([100, 50, 100]); await feedback(r, { wrong: 'MARKED', miss: 'TOO SLOW', early: 'TOO EARLY' }[o.out], 'r', '+40 ms · the open one is circled', 1200); }
+  }
+  return choiceLike(res, 'readplay', 'Median decision');
+}
+function choiceLike(res, m, lbl) {
+  const rts = res.filter(x => x.out === 'hit').map(x => x.rt), errors = 10 - rts.length, med = median(rts);
+  return { score: med == null ? null : med + 40 * errors, acc: rts.length / 10, n: 10, errors,
+    lines: [['Score (median + penalty)', fmt(med == null ? null : med + 40 * errors) + ' ms'], [lbl, fmt(med) + ' ms'],
+      ['Accuracy', pct(rts.length / 10)], ['Wrong', res.filter(x => x.out === 'wrong').length],
+      ['Too slow', res.filter(x => x.out === 'miss').length], ['Too early', res.filter(x => x.out === 'early').length]],
+    chips: res.map(x => x.out === 'hit' ? { t: R(x.rt), c: SCORE_CLS[m](x.rt) } : { t: x.out, c: 'r' }) };
+}
+
+/* ================= SPORT DRILL: READ THE SERVE ================= */
+async function runReadServe(r, lvl) {
+  const dur = [1000, 850, 700][lvl - 1], frac = [0.5, 0.38, 0.28][lvl - 1], res = [];
+  const court = () => {
+    const c = cx2d; c.fillStyle = '#2a5c9e'; c.fillRect(0, 0, CW, CH);
+    c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 3;
+    c.strokeRect(CW * 0.08, CH * 0.05, CW * 0.84, CH * 0.82);
+    c.beginPath(); c.moveTo(CW / 2, CH * 0.45); c.lineTo(CW / 2, CH * 0.87); c.stroke();
+    c.fillStyle = '#eaf7ff'; c.fillRect(CW * 0.08, CH * 0.44, CW * 0.84, 4);
+  };
+  const ballAt = (b, p) => ({ x: b.sx + (b.lx - b.sx) * p, y: CH * 0.08 + (CH * 0.8 - CH * 0.08) * p, r: 6 + 10 * p });
+  for (let i = 0; i < 10; i++) {
+    ui.count((i + 1) + '/10'); court(); ui.msg('Ready…');
+    const side = Math.random() < 0.5 ? 'left' : 'right';
+    const b = { sx: rand(0.35, 0.65) * CW, lx: (side === 'left' ? rand(0.14, 0.4) : rand(0.6, 0.86)) * CW };
+    const o = await r.promise(done => {
+      let phase = 'wait', t0 = 0, fin = false;
+      const end = v => { if (fin) return; fin = true; r.onTap = null; done(v); };
+      r.onTap = (t, e) => {
+        const bt = e.target.closest('[data-side]'); if (!bt) return;
+        if (phase !== 'live' || t - t0 < 100) return end({ out: 'early', bt });
+        end({ out: bt.dataset.side === side ? 'hit' : 'wrong', rt: t - t0, bt });
+      };
+      r.timeout(() => {
+        ui.msg(''); phase = 'pending';
+        const loop = ts => {
+          if (!r.alive || fin) return;
+          if (!t0) { t0 = ts + FRAME; phase = 'live'; r.timeout(() => end({ out: 'miss' }), dur + 1200); }
+          const p = (ts - (t0 - FRAME)) / dur; court();
+          if (p < frac) { const q = ballAt(b, p), c = cx2d; c.fillStyle = '#e8ff5a'; c.beginPath(); c.arc(q.x, q.y, q.r, 0, 7); c.fill(); }
+          if (p < 1.6) requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+      }, rand(1500, 3500));
+    });
+    court();
+    const c = cx2d; c.setLineDash([6, 6]); c.strokeStyle = '#e8ff5a'; c.lineWidth = 2; c.beginPath();
+    const a0 = ballAt(b, 0), a1 = ballAt(b, 1); c.moveTo(a0.x, a0.y); c.lineTo(a1.x, a1.y); c.stroke(); c.setLineDash([]);
+    c.fillStyle = '#e8ff5a'; c.beginPath(); c.arc(a1.x, a1.y, 10, 0, 7); c.fill();
+    if (o.bt) { const cl = o.out === 'hit' ? 'ok' : 'bad'; o.bt.classList.add(cl); setTimeout(() => o.bt.classList.remove(cl), 400); }
+    res.push(o);
+    if (o.out === 'hit') { vib(15); await feedback(r, R(o.rt), SCORE_CLS.readserve(o.rt), side.toUpperCase() + ' ✓', 900); }
+    else { vib([100, 50, 100]); await feedback(r, { wrong: 'WRONG SIDE', miss: 'TOO SLOW', early: 'TOO EARLY' }[o.out], 'r', '+40 ms · it landed ' + side, 1200); }
+  }
+  return choiceLike(res, 'readserve', 'Median decision');
+}
+
+/* ================= SPORT DRILL: COMBO RECALL ================= */
+async function runCombo(r, lvl) {
+  buildZones(SPORTS.combat.choice);
+  const zones = [...document.querySelectorAll('.zone')], on = [550, 420, 420][lvl - 1], log = [];
+  let len = 2, lives = 2, best = 0;
+  while (lives > 0 && len <= 12) {
+    ui.count('combo ' + len); ui.hud('♥'.repeat(lives));
+    zones.forEach(z => { z.classList.remove('lit', 'bad'); z.style.order = ''; });
+    const seq = []; while (seq.length < len) { const k = Math.floor(Math.random() * 4); if (k !== seq[seq.length - 1] || Math.random() < 0.3) seq.push(k); }
+    ui.msg('Watch…'); await r.sleep(700); ui.msg('');
+    for (const k of seq) {
+      zones[k].classList.add('lit'); ui.big(STROKES[k].n, ''); tone(380 + k * 90, 0.07, { type: 'triangle', vol: 0.18 });
+      await r.sleep(on); zones[k].classList.remove('lit'); ui.big(''); await r.sleep(150);
+    }
+    if (lvl >= 3) { const ord = shuffle([0, 1, 2, 3]); zones.forEach((z, j) => { z.style.order = ord[j]; }); }
+    ui.msg('Your turn');
+    const ok = await r.promise(done => {
+      let k = 0, fin = false, idle;
+      const end = v => { if (fin) return; fin = true; clearTimeout(idle); r.onTap = null; done(v); };
+      const arm = () => { clearTimeout(idle); idle = setTimeout(() => end(false), 6000); };
+      arm();
+      r.onTap = (t, e) => {
+        const z = e.target.closest('[data-z]'); if (!z) return; arm();
+        const i = +z.dataset.z;
+        if (i !== seq[k]) { z.classList.add('bad'); zones[seq[k]].classList.add('lit'); vib([100, 50, 100]); return end(false); }
+        z.classList.add('lit'); tone(380 + i * 90, 0.06, { type: 'triangle', vol: 0.15 }); setTimeout(() => z.classList.remove('lit'), 150);
+        if (++k === seq.length) end(true);
+      };
+    });
+    ui.msg(''); log.push({ len, ok });
+    if (ok) { best = len; vib(25); await feedback(r, '✓ ' + len, 'g', 'Next: ' + (len + 1), 800); len++; }
+    else { lives--; await feedback(r, '✗', 'r', lives ? 'One life left — same length' : 'Out of lives', 1200); }
+  }
+  zones.forEach(z => { z.classList.remove('lit', 'bad'); z.style.order = ''; }); ui.hud('');
+  return { score: best || null, n: log.length, errors: log.filter(x => !x.ok).length, pass: best >= 6,
+    lines: [['Longest combo', best || '—'], ['Attempts', log.length], ['Failed attempts', log.filter(x => !x.ok).length]],
+    chips: log.map(x => ({ t: x.len + (x.ok ? ' ✓' : ' ✗'), c: x.ok ? 'g' : 'r' })) };
+}
+
+/* ================= PHONE LAG TEST ================= */
+async function runCalib(r) {
+  const n = 20, iv = 800, beats = [], taps = [];
+  r.onTap = t => taps.push(t);
+  const t0 = performance.now() + 600;
+  for (let k = 0; k < n; k++) {
+    await r.sleep(Math.max(0, t0 + k * iv - performance.now() - 8));
+    if (k === 0) ui.msg('');
+    const tt = await r.promise(done => onDrawn(r, () => true, () => setLight('go'), done));
+    beats.push(tt); r.timeout(() => setLight(''), 120); ui.count((k + 1) + '/' + n);
+  }
+  await r.sleep(600); r.onTap = null;
+  const offs = [];
+  beats.slice(4).forEach(bt => { let best = null; taps.forEach(t => { if (Math.abs(t - bt) <= 380 && (best == null || Math.abs(t - bt) < Math.abs(best))) best = t - bt; }); if (best != null) offs.push(best); });
+  return offs.length >= 8 ? { ok: true, med: median(offs), sd: stdev(offs), n: offs.length } : { ok: false, n: offs.length };
+}
+async function startCalib() {
+  warmAudio(); abortRun(); curMode = 'calib';
+  const r = run = new Run();
+  enterStage('calib', 'Phone lag test');
+  ui.msg('Tap exactly when the circle lights up. Find the rhythm — don’t react.');
+  try {
+    await r.sleep(2500);
+    const res = await runCalib(r);
+    run = null; wakeOff();
+    if (res.ok) {
+      const est = Math.max(0, Math.min(150, Math.round(res.med / 10) * 10));
+      D.settings.lag = est; save();
+      $('#calRes').textContent = `Estimated lag ≈ ${est} ms (rhythm spread ±${fmt(res.sd)} ms over ${res.n} taps). Colour allowance set to +${est} ms. It's a rough estimate: run it 2–3 times if it looks off.`;
+    } else $('#calRes').textContent = 'Not enough taps landed near the flashes. Try again and tap in rhythm with the circle.';
+    show('settings');
+  } catch (e) { if (e !== ABORT) { console.error(e); abortRun(); show('settings'); } }
+}
+$('#calBtn').addEventListener('click', startCalib);
+
+const RUNNERS = { holdstart: runHold, readplay: runReadPlay, readserve: runReadServe, combo: runCombo, start: runStart, gonogo: runGoNogo, wall: runWall, periph: runPeriph, choice: runChoice, breath: runBreath,
   stroop: runStroop, tap: runTap, seq: runSeq, pattern: runPattern };
 
 /* ================= ROUND FLOW ================= */
 let curMode = null, curLevel = 1;
+/* ================= FIRST-TIME COACH ================= */
+function showCoach(m) {
+  const M = MODES[m];
+  $('#coIcon').textContent = M.icon; $('#coTitle').textContent = M.name;
+  $('#coHow').textContent = M.how; $('#coTip').textContent = '💡 Tip: ' + (TIPS[m] || '');
+  $('#coGood').textContent = '🎯 ' + M.target;
+  $('#coach').classList.add('on');
+}
+$('#coOk').addEventListener('click', () => { if (curMode && MODES[curMode]) { D.seen[curMode] = true; save(); } $('#coach').classList.remove('on'); });
+
 /* ================= TODAY'S PLAN ================= */
 let planOn = false;
 const PLAN_INT = {
@@ -1266,7 +1589,7 @@ function todayPlan() {
     // least recently trained mode per category, judged on sessions before today so the plan stays fixed all day
     const dn = dayNum(today);
     const lastBefore = m => { let t = 0; D.sessions.forEach(x => { if (x.m === m && x.day !== today && x.ts > t) t = x.ts; }); return t; };
-    modes = CATS.map(c => c.modes.map((m, i) => ({ m, t: lastBefore(m), k: (i + dn) % c.modes.length }))
+    modes = CATS.map(c => catModes(c).map((m, i, arr) => ({ m, t: lastBefore(m), k: (i + dn) % arr.length }))
       .sort((a, b) => a.t - b.t || a.k - b.k)[0].m);
   }
   const done = m => D.sessions.some(x => x.m === m && x.day === today);
@@ -1291,6 +1614,7 @@ $('#rNext').addEventListener('click', () => {
 
 function openMode(m) {
   curMode = m; curLevel = Math.min(D.sel[m] || lvlMax(m), lvlMax(m));
+  if (!D.seen[m]) setTimeout(() => showCoach(m), 50);
   renderMode(); show('mode');
 }
 function renderMode() {
@@ -1311,7 +1635,7 @@ function renderMode() {
   }
   const st = modeStats(m);
   $('#mBest').innerHTML = `<div class="kv"><span>Personal best</span><span>${fmtS(m, D.pbs[m])}</span><span>Median · last 10</span><span>${fmtS(m, st.med)}</span><span>Sessions</span><span>${st.count}</span></div>`;
-  $('#mStart').textContent = ['seq', 'pattern'].includes(m) ? 'Start · until 2 misses' : m === 'tap' ? 'Start' : 'Start · 10 trials';
+  $('#mStart').textContent = ['seq', 'pattern', 'combo'].includes(m) ? 'Start · until 2 misses' : m === 'tap' ? 'Start' : 'Start · 10 trials';
 }
 $('#mLevels').addEventListener('click', e => {
   const b = e.target.closest('[data-l]'); if (!b) return;
@@ -1469,8 +1793,31 @@ function renderStats() {
   const curBase = baselineFor(dayKey()).base;
   drawChart($('#rChart'), rd.map(x => ({ v: x.median, col: COL[x.status], ts: x.ts })), { ref: curBase });
   const s = streak(); $('#sStreak').textContent = s ? '🔥 ' + s + '-day streak' : 'No streak';
+  renderHeat();
 }
 $('#sTabs').addEventListener('click', e => { const b = e.target.closest('[data-sm]'); if (!b) return; statMode = b.dataset.sm; renderStats(); });
+function renderHeat() {
+  const byDay = {}; D.ready.forEach(x => { byDay[x.day] = x.status; });
+  const start = weekStart(); start.setDate(start.getDate() - 49);
+  const today = dayKey(); let html = '';
+  for (let i = 0; i < 56; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i); const k = dayKey(d);
+    const fut = dayNum(k) > dayNum(today);
+    html += `<i class="${byDay[k] || ''}${fut ? ' f' : ''}${k === today ? ' t' : ''}" title="${k}"></i>`;
+  }
+  $('#rHeat').innerHTML = html;
+  const rd = D.ready.filter(x => typeof x.diff === 'number');
+  const grp = (f) => { const v = rd.filter(f).map(x => x.diff * 100); return v.length >= 2 ? mean(v) : null; };
+  const fmtD = v => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
+  const lines = [];
+  const sl = grp(x => x.sleep <= 2), sh = grp(x => x.sleep >= 4);
+  if (sl != null && sh != null) lines.push(`😴 After poor sleep (1–2) your reactions averaged <b>${fmtD(sl)}</b> vs baseline; after good sleep (4–5), <b>${fmtD(sh)}</b>.` + (sl - sh > 2 ? ' Sleep clearly affects you.' : ''));
+  const so = grp(x => x.sore >= 4), sn = grp(x => x.sore <= 2);
+  if (so != null && sn != null) lines.push(`💪 When very sore (4–5): <b>${fmtD(so)}</b>; when fresh (1–2): <b>${fmtD(sn)}</b>.`);
+  if (!lines.length) lines.push(rd.length < 4 ? 'Insights appear after a few readiness checks with a baseline. Keep logging sleep and soreness honestly.'
+    : 'Log at least 2 checks after poor nights and 2 after good nights to see how sleep and soreness affect your reactions.');
+  $('#rInsight').innerHTML = lines.map(l => '<p style="margin:6px 0">' + l + '</p>').join('');
+}
 function drawChart(cvs, pts, o) {
   const dpr = Math.min(3, window.devicePixelRatio || 1), w = cvs.clientWidth, h = cvs.clientHeight;
   cvs.width = Math.round(w * dpr); cvs.height = Math.round(h * dpr);
@@ -1500,12 +1847,14 @@ function renderHome() {
     ? `Today: ${fmt(today.median)} ms · ${today.diff == null ? 'building baseline' : (today.diff > 0 ? '+' : '') + (today.diff * 100).toFixed(1) + '% vs baseline'}`
     : 'Not checked today · 60-second test';
   const s = streak(); $('#homeStreak').textContent = s ? '🔥 ' + s : '';
+  if (!today && s > 0 && new Date().getHours() >= 17) $('#homeReadyTxt').innerHTML = '<span class="atrisk">🔥 ' + s + '-day streak at risk — check in today</span>';
+  renderChal();
   $('#sportChip').textContent = SPORT().icon + ' ' + SPORT().name + ' ▸';
   renderPlan();
   const xp = xpIn(0), rk = rankFor(xp);
   $('#homeXp').textContent = rk.icon + ' ' + rk.name + ' · ' + xp.toLocaleString() + ' XP' + (rk.next ? ' (' + (rk.next - xp) + ' to next)' : '');
   $('#homeBoardTxt').textContent = LB.rows.length > 1 ? LB.rows.length + ' players · you are #' + (overallRank() || '–') : 'Compete with friends on every drill';
-  $('#modeGrid').innerHTML = CATS.map(c => `<div class="cat"><h3>${c.name}</h3><div class="grid">` + c.modes.map(m => {
+  $('#modeGrid').innerHTML = CATS.map(c => `<div class="cat"><h3>${c.sport ? SPORT().icon + ' ' + c.name : c.name}</h3><div class="grid">` + catModes(c).map(m => {
     const M = MODES[m], pb = D.pbs[m];
     return `<button class="mcard" data-m="${m}"><span class="mi">${M.icon}</span><b>${M.name}</b><small>${M.short}</small>
       <span class="meta">L${lvlMax(m)} · ${pb != null ? 'PB ' + fmtS(m, pb) : 'no PB yet'}</span></button>`;
@@ -1521,9 +1870,53 @@ $('#sportChip').addEventListener('click', () => show('settings'));
 function renderSettings() {
   document.querySelectorAll('[data-set]').forEach(b => b.classList.toggle('on', !!D.settings[b.dataset.set]));
   document.querySelectorAll('[data-hand]').forEach(b => b.classList.toggle('sel', b.dataset.hand === D.settings.hand));
+  $('#volR').value = D.settings.vol; $('#volVal').textContent = D.settings.vol + '%';
+  const seg = (id, key, opts) => { $(id).innerHTML = opts.map(([v, n]) => `<button data-v="${v}" class="${D.settings[key] === v ? 'sel' : ''}">${n}</button>`).join(''); };
+  seg('#vibSeg', 'vibStr', [['light', 'Light'], ['normal', 'Normal'], ['strong', 'Strong']]);
+  seg('#themeSeg', 'theme', [['dark', 'Dark'], ['light', 'Light'], ['auto', 'Auto']]);
+  seg('#sizeSeg', 'size', [['normal', 'Normal'], ['large', 'Large']]);
+  $('#remTime').value = D.settings.remTime || '07:30';
   $('#lagSeg').innerHTML = [0, 30, 60, 90].map(v => `<button data-lag="${v}" class="${v === D.settings.lag ? 'sel' : ''}">${v ? '+' + v + ' ms' : 'Off'}</button>`).join('');
   $('#sportSeg').innerHTML = Object.entries(SPORTS).map(([k, v]) => `<button data-sport="${k}" class="${k === D.settings.sport ? 'sel' : ''}">${v.icon} ${v.name}</button>`).join('');
 }
+$('#volR').addEventListener('input', e => { D.settings.vol = +e.target.value; $('#volVal').textContent = D.settings.vol + '%'; save(); });
+$('#volR').addEventListener('change', () => { warmAudio(); tone(880, 0.1, { type: 'sine' }); });
+[['#vibSeg', 'vibStr'], ['#themeSeg', 'theme'], ['#sizeSeg', 'size']].forEach(([id, key]) => $(id).addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b) return; D.settings[key] = b.dataset.v; save(); applyLook(); renderSettings();
+  if (key === 'vibStr') vib(60);
+}));
+function applyLook() {
+  const root = document.documentElement, t = D.settings.theme;
+  const host = root.getAttribute('data-theme');
+  root.dataset.rl = t === 'auto' ? (host === 'light' || host === 'dark' ? host : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')) : t;
+  root.dataset.rlSize = D.settings.size;
+}
+try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyLook); } catch (e) {}
+const GAME_URL = 'https://claude.ai/artifact/37Qh5wDd8AvcRppyk3KqZS';
+async function saveFile(filename, text, type) {
+  const blob = new Blob([text], { type });
+  try {
+    if (window.claude && typeof window.claude.use === 'function') {
+      const dl = await window.claude.use('downloads');
+      if (dl) { try { await dl.save({ filename, data: blob }); return 'saved'; } catch (e) { return 'declined'; } }
+    }
+  } catch (e) {}
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.append(a); a.click(); a.remove(); return 'started'; }
+  catch (e) { return 'failed'; }
+}
+$('#remBtn').addEventListener('click', async () => {
+  const tm = $('#remTime').value || '07:30'; D.settings.remTime = tm; save();
+  const [hh, mm] = tm.split(':'), d = new Date(); d.setDate(d.getDate() + 1);
+  const ymd = dayKey(d).replace(/-/g, ''), now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Reflex Lane//EN', 'BEGIN:VEVENT', 'UID:reflexlane-daily-' + Date.now() + '@reflexlane',
+    'DTSTAMP:' + now, 'DTSTART:' + ymd + 'T' + hh + mm + '00', 'DURATION:PT5M', 'RRULE:FREQ=DAILY',
+    'SUMMARY:Reflex Lane — readiness check', 'DESCRIPTION:60-second CNS check + today’s plan. ' + GAME_URL, 'URL:' + GAME_URL,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Reflex Lane readiness check', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
+  const r = await saveFile('reflex-lane-reminder.ics', ics, 'text/calendar');
+  $('#remMsg').textContent = r === 'saved' ? 'Saved. Open the file to add the daily ' + tm + ' reminder to your calendar.'
+    : r === 'declined' ? 'Download cancelled.' : r === 'started' ? 'If a file downloaded, open it to add the reminder. If nothing happened, your browser blocked the download.'
+    : 'Your browser blocked the download.';
+});
 $('#lagSeg').addEventListener('click', e => { const b = e.target.closest('[data-lag]'); if (!b) return; D.settings.lag = +b.dataset.lag; save(); renderSettings(); });
 function renderWelcome() {
   $('#wSports').innerHTML = Object.entries(SPORTS).map(([k, v]) => `<button data-ws="${k}" class="${k === D.settings.sport ? 'sel' : ''}">${v.icon}<br>${v.name}</button>`).join('');
@@ -1585,6 +1978,52 @@ function xpIn(fromTs) {
 }
 function weekStart() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; }
 
+/* ================= WEEKLY CHALLENGE ================= */
+const CHALS = [{ m: 'gonogo', l: 2 }, { m: 'seq', l: 1 }, { m: 'start', l: 1 }, { m: 'pattern', l: 1 }, { m: 'stroop', l: 1 },
+  { m: 'periph', l: 2 }, { m: 'tap', l: 1 }, { m: 'choice', l: 1 }, { m: 'wall', l: 1 }, { m: 'holdstart', l: 1 }, { m: 'breath', l: 1 }, { m: 'stroop', l: 2 }];
+const chalFor = ws => CHALS[Math.floor(dayNum(dayKey(ws)) / 7) % CHALS.length];
+function weekBest(m, l, from, to) {
+  let v = null; D.sessions.forEach(s => { if (s.m === m && s.l === l && s.score != null && s.ts >= from && s.ts < to && isBetter(m, s.score, v)) v = s.score; });
+  return v;
+}
+function myChal(offsetWeeks) {
+  const ws = weekStart(); ws.setDate(ws.getDate() - 7 * offsetWeeks);
+  const we = new Date(ws); we.setDate(we.getDate() + 7);
+  const ch = chalFor(ws);
+  return { wk: dayKey(ws), m: ch.m, l: ch.l, v: weekBest(ch.m, ch.l, ws.getTime(), we.getTime()) };
+}
+const chalRows = () => { const c = myChal(0); return LB.rows.map(r => ({ r, v: r.chal && r.chal.wk === c.wk && r.chal.m === c.m ? r.chal.v : null })).filter(x => typeof x.v === 'number').sort((a, b) => MODES[c.m].hi ? b.v - a.v : a.v - b.v); };
+function lastWeekWinner() {
+  const p = myChal(1);
+  const rows = LB.rows.map(r => ({ r, v: r.chal && r.chal.wk === p.wk ? r.chal.v : r.chalPrev && r.chalPrev.wk === p.wk ? r.chalPrev.v : null }))
+    .filter(x => typeof x.v === 'number').sort((a, b) => MODES[p.m].hi ? b.v - a.v : a.v - b.v);
+  return rows.length ? { ...rows[0], m: p.m } : null;
+}
+async function renderChal() {
+  const c = myChal(0), M = MODES[c.m], el = $('#chalCard');
+  const daysLeft = 7 - ((new Date().getDay() + 6) % 7);
+  el.innerHTML = `<h3>⚡ Weekly challenge</h3><p><b>${M.icon} ${M.name} · L${c.l}</b> — ${M.hi ? 'highest' : 'lowest'} ${M.metric.toLowerCase()} wins. ${daysLeft} day${daysLeft === 1 ? '' : 's'} left.</p>
+    <p class="small" id="chalMe"></p><p class="small" id="chalLast"></p><button class="btn" id="chalGo">Play challenge</button>`;
+  const rows = chalRows(), me = rows.findIndex(x => x.r.id === LB.uid);
+  $('#chalMe').textContent = c.v == null ? 'You haven’t set a score this week.' :
+    'Your best: ' + fmtS(c.m, c.v) + (me >= 0 && rows.length > 1 ? ' · #' + (me + 1) + ' of ' + rows.length + ' friends' : '');
+  const w = lastWeekWinner();
+  if (w && LB.user) {
+    const ps = await LB.user.profiles([w.r.id]); const nm = (typeof w.r.nick === 'string' && w.r.nick) || (ps[w.r.id] && ps[w.r.id].name) || 'Player';
+    const lw = $('#chalLast'); if (lw) lw.textContent = '🏆 Last week’s winner: ' + (w.r.id === LB.uid ? 'you!' : nm) + ' (' + fmtS(w.m, w.v) + ')';
+  }
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#chalGo')) return;
+  const c = myChal(0); planOn = false; curMode = c.m; curLevel = c.l; startRound();
+});
+function improvement(m) {
+  const v = D.sessions.filter(s => s.m === m && s.score != null).map(s => s.score);
+  if (v.length < 6) return null;
+  const b = median(v.slice(0, 5)), c = median(v.slice(-5)); if (!b) return null;
+  return Math.round((MODES[m].hi ? (c - b) / b : (b - c) / b) * 1000) / 1000;
+}
+
 /* ================= FRIENDS LEADERBOARD (shared db) ================= */
 // Each player writes only their own row at board/<their id>; everyone who can open the page reads all rows.
 const LB = { db: null, user: null, uid: null, rows: [], status: 'init', ro: false, writing: false, again: false, last: '', isOwner: false };
@@ -1592,7 +2031,8 @@ function lbBody() {
   const ws = weekStart(), wk = dayKey(ws), wb = {};
   D.sessions.forEach(s => { if (s.score != null && s.ts >= ws.getTime() && isBetter(s.m, s.score, wb[s.m])) wb[s.m] = s.score; });
   return { nick: (D.settings.nick || '').slice(0, 24), sport: D.settings.sport, bests: { ...D.pbs }, week: wk, weekBests: wb,
-    xp: xpIn(0), weekXp: xpIn(ws.getTime()), streak: streak(), sessions: D.sessions.length };
+    xp: xpIn(0), weekXp: xpIn(ws.getTime()), streak: streak(), sessions: D.sessions.length,
+    chal: myChal(0), chalPrev: myChal(1), imp: Object.fromEntries(ORDER.map(m => [m, improvement(m)]).filter(x => x[1] != null)) };
 }
 async function pushLB() {
   if (!LB.db || !LB.uid || LB.ro) return;
@@ -1636,13 +2076,18 @@ function overallRank() {
   const sorted = [...LB.rows].sort((a, b) => (b.xp || 0) - (a.xp || 0));
   const i = sorted.findIndex(r => r.id === LB.uid); return i < 0 ? null : i + 1;
 }
-let lbTab = 'xp', lbScope = 'all', lbTok = 0;
+let lbTab = 'chal', lbScope = 'all', lbTok = 0;
 async function renderBoard() {
   const tok = ++lbTok;
-  $('#lbTabs').innerHTML = [['xp', '⭐ Overall XP'], ['streak', '🔥 Streak'], ...ORDER.map(m => [m, MODES[m].icon + ' ' + MODES[m].name])]
+  $('#lbTabs').innerHTML = [['chal', '⚡ Challenge'], ['xp', '⭐ Overall XP'], ['streak', '🔥 Streak'], ...ORDER.map(m => [m, MODES[m].icon + ' ' + MODES[m].name])]
     .map(([k, n]) => `<button data-lt="${k}" class="${k === lbTab ? 'sel' : ''}">${n}</button>`).join('');
   document.querySelectorAll('#lbScope button').forEach(b => b.classList.toggle('sel', b.dataset.scope === lbScope));
-  $('#lbScope').style.display = lbTab === 'streak' ? 'none' : '';
+  if (lbScope === 'imp' && !MODES[lbTab]) lbScope = 'all';
+  $('#lbScope').style.display = lbTab === 'streak' || lbTab === 'chal' ? 'none' : '';
+  $('#lbScope [data-scope=imp]').style.display = MODES[lbTab] ? '' : 'none';
+  const ch0 = myChal(0);
+  $('#lbHint').textContent = lbTab === 'chal' ? 'This week: ' + MODES[ch0.m].name + ' · L' + ch0.l + '. Same drill for everyone, resets Monday.'
+    : lbScope === 'imp' ? 'How much each player has improved: last 5 sessions vs their first 5. Fair across phones.' : '';
   const nick = $('#lbNick'); if (document.activeElement !== nick) nick.value = D.settings.nick || '';
   const list = $('#lbList'), note = $('#lbNote');
   const msg = t => { list.innerHTML = '<div class="lbmsg"></div>'; list.firstChild.textContent = t; };
@@ -1656,15 +2101,17 @@ async function renderBoard() {
   if (LB.status === 'error') return msg('The leaderboard can’t be reached right now. Your scores are saved on this phone and will sync next time.');
   const ws = dayKey(weekStart());
   const val = r => {
+    if (lbTab === 'chal') return r.chal && r.chal.wk === ch0.wk && r.chal.m === ch0.m && typeof r.chal.v === 'number' ? r.chal.v : null;
+    if (lbScope === 'imp' && MODES[lbTab]) return r.imp && typeof r.imp[lbTab] === 'number' ? r.imp[lbTab] : null;
     if (lbTab === 'xp') return lbScope === 'week' ? (r.week === ws ? r.weekXp || 0 : 0) : r.xp || 0;
     if (lbTab === 'streak') return r.streak || 0;
     const src = lbScope === 'week' ? (r.week === ws ? r.weekBests : null) : r.bests;
     return src && typeof src[lbTab] === 'number' ? src[lbTab] : null;
   };
-  const hi = lbTab === 'xp' || lbTab === 'streak' || MODES[lbTab].hi;
+  const hi = lbTab === 'xp' || lbTab === 'streak' || (lbTab === 'chal' ? MODES[ch0.m].hi : lbScope === 'imp' || MODES[lbTab].hi);
   const rows = LB.rows.map(r => ({ r, v: val(r) })).filter(x => x.v != null && (lbTab !== 'xp' || x.v > 0 || x.r.id === LB.uid))
     .sort((a, b) => hi ? b.v - a.v : a.v - b.v);
-  if (!rows.length) return msg(lbScope === 'week' ? 'No scores this week yet. Be first!' : 'No scores yet. Play a round to get on the board.');
+  if (!rows.length) return msg(lbTab === 'chal' ? 'Nobody has played this week’s challenge yet. Be first!' : lbScope === 'imp' ? 'Improvement shows after 6 sessions of this drill.' : lbScope === 'week' ? 'No scores this week yet. Be first!' : 'No scores yet. Play a round to get on the board.');
   const ps = await LB.user.profiles(rows.map(x => x.r.id));
   if (tok !== lbTok) return;
   list.innerHTML = '';
@@ -1680,7 +2127,8 @@ async function renderBoard() {
     sm.textContent = (x.r.id === LB.uid ? 'You · ' : '') + (sp ? sp.icon + ' ' + sp.name + ' · ' : '') + xr.name;
     nm.append(b, sm);
     const v = document.createElement('span'); v.className = 'val';
-    v.textContent = lbTab === 'xp' ? R(x.v).toLocaleString() + ' XP' : lbTab === 'streak' ? x.v + ' days' : fmtS(lbTab, x.v);
+    v.textContent = lbTab === 'xp' ? R(x.v).toLocaleString() + ' XP' : lbTab === 'streak' ? x.v + ' days' : lbTab === 'chal' ? fmtS(ch0.m, x.v)
+      : lbScope === 'imp' ? (x.v >= 0 ? '+' : '') + (x.v * 100).toFixed(1) + '%' : fmtS(lbTab, x.v);
     row.append(rk, img, nm, v); list.append(row);
   });
   if (LB.isOwner && LB.rows.length < 2) {
@@ -1697,6 +2145,7 @@ $('#lbNick').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preve
 
 /* ================= INIT ================= */
 applyHand();
+applyLook();
 applySport();
 if (D.settings.onboarded) renderHome(); else { renderWelcome(); show('welcome'); }
 initLB();
